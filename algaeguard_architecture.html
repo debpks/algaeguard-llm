@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlgaeGuard LLM — Architecture</title>
+<style>
+:root {
+  --bg:#080d1a;--surface:#0f172a;--s2:#1e293b;--s3:#263348;
+  --border:#334155;--text:#e2e8f0;--muted:#64748b;
+  --blue:#3b82f6;--cyan:#06b6d4;--green:#10b981;
+  --yellow:#f59e0b;--orange:#f97316;--red:#ef4444;
+  --purple:#8b5cf6;--pink:#ec4899;--r:10px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Segoe UI',system-ui,sans-serif;font-size:14px;line-height:1.5;min-height:100vh}
+a{color:var(--cyan)}
+
+/* ── HEADER ─────────────────────────────────────────────── */
+.hdr{background:linear-gradient(135deg,#0f172a,#1a2744);border-bottom:1px solid var(--border);padding:18px 28px;display:flex;align-items:center;gap:14px}
+.hdr-icon{width:46px;height:46px;background:linear-gradient(135deg,var(--blue),var(--cyan));border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.hdr h1{font-size:20px;font-weight:700;color:#fff}
+.hdr p{font-size:12px;color:var(--muted)}
+.hdr-badges{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.bdg{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.4px;border:1px solid}
+.bdg-b{background:rgba(59,130,246,.15);color:var(--blue);border-color:rgba(59,130,246,.3)}
+.bdg-g{background:rgba(16,185,129,.15);color:var(--green);border-color:rgba(16,185,129,.3)}
+.bdg-p{background:rgba(139,92,246,.15);color:var(--purple);border-color:rgba(139,92,246,.3)}
+.bdg-y{background:rgba(245,158,11,.15);color:var(--yellow);border-color:rgba(245,158,11,.3)}
+
+/* ── TABS ───────────────────────────────────────────────── */
+.tabs{display:flex;gap:2px;padding:10px 28px 0;background:var(--surface);border-bottom:1px solid var(--border)}
+.tbtn{padding:9px 18px;background:transparent;border:none;border-bottom:2px solid transparent;color:var(--muted);cursor:pointer;font-size:13px;font-weight:500;transition:all .2s;display:flex;align-items:center;gap:6px}
+.tbtn:hover{color:var(--text)}
+.tbtn.active{color:var(--blue);border-bottom-color:var(--blue)}
+.panel{display:none;padding:24px 28px}
+.panel.active{display:block}
+
+/* ── PIPELINE TAB ───────────────────────────────────────── */
+.pipe-layout{display:grid;grid-template-columns:1fr 340px;gap:20px}
+.pipe-canvas{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:28px;position:relative;min-height:420px}
+
+.sec-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:10px}
+
+/* External services */
+.ext-row{display:flex;gap:12px;margin-bottom:8px}
+.ext-card{flex:1;max-width:200px;background:rgba(139,92,246,.1);border:1.5px solid rgba(139,92,246,.3);border-radius:var(--r);padding:12px 14px;cursor:pointer;transition:all .2s}
+.ext-card:hover,.ext-card.sel{background:rgba(139,92,246,.2);border-color:var(--purple);transform:translateY(-2px);box-shadow:0 4px 16px rgba(139,92,246,.25)}
+.ext-card .eic{font-size:18px;margin-bottom:3px}
+.ext-card .enm{font-weight:600;font-size:12px;color:var(--purple)}
+.ext-card .esc{font-size:10px;color:var(--muted);font-family:monospace}
+
+/* Connector lines down */
+.conn-zone{height:28px;position:relative;margin-bottom:4px}
+.conn-zone svg{position:absolute;top:0;left:0;width:100%;height:100%}
+
+/* Steps row */
+.steps-row{display:flex;align-items:stretch;gap:0}
+.step-wrap{display:flex;align-items:center;flex:1;min-width:0}
+.step-arrow{color:var(--muted);font-size:16px;padding:0 3px;flex-shrink:0}
+.step-card{flex:1;background:var(--s2);border:1.5px solid var(--border);border-radius:var(--r);padding:13px 10px 10px;cursor:pointer;transition:all .2s;position:relative;min-width:0}
+.step-card:hover,.step-card.sel{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.step-card.sel{border-color:var(--blue);background:rgba(59,130,246,.08)}
+.step-num{position:absolute;top:-9px;left:8px;background:var(--blue);color:#fff;border-radius:8px;padding:1px 7px;font-size:9px;font-weight:700}
+.step-ic{font-size:20px;margin-bottom:3px}
+.step-nm{font-weight:600;font-size:11px;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-sc{font-size:9px;color:var(--muted);font-family:monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Bottom section: finetune → inference → alerts */
+.bottom-row{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:20px}
+.arrow-down{display:flex;flex-direction:column;align-items:center;color:var(--muted);font-size:13px;margin-right:8px}
+.inf-card{background:rgba(16,185,129,.1);border:1.5px solid rgba(16,185,129,.3);border-radius:var(--r);padding:12px 14px;cursor:pointer;transition:all .2s;width:148px}
+.inf-card:hover,.inf-card.sel{background:rgba(16,185,129,.2);border-color:var(--green);transform:translateY(-2px);box-shadow:0 4px 16px rgba(16,185,129,.2)}
+.inf-card .iic{font-size:18px;margin-bottom:3px}
+.inf-card .inm{font-weight:600;font-size:12px;color:var(--green)}
+.inf-card .isc{font-size:10px;color:var(--muted)}
+.alrt-card{background:rgba(245,158,11,.1);border:1.5px solid rgba(245,158,11,.3);border-radius:var(--r);padding:12px 14px;cursor:pointer;transition:all .2s;width:148px}
+.alrt-card:hover,.alrt-card.sel{background:rgba(245,158,11,.2);border-color:var(--yellow);transform:translateY(-2px)}
+.alrt-card .iic{font-size:18px;margin-bottom:3px}
+.alrt-card .inm{font-weight:600;font-size:12px;color:var(--yellow)}
+.alrt-card .isc{font-size:10px;color:var(--muted)}
+
+/* Detail panel */
+.detail-panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);display:flex;flex-direction:column;max-height:calc(100vh - 170px);overflow:hidden}
+.dp-hdr{padding:14px 18px;background:var(--s2);border-bottom:1px solid var(--border);flex-shrink:0}
+.dp-hdr .dic{font-size:22px;margin-bottom:2px}
+.dp-hdr h3{font-size:15px;font-weight:600}
+.dp-hdr .dsub{font-size:11px;color:var(--muted)}
+.dp-body{padding:14px 18px;overflow-y:auto;flex:1}
+.dp-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;height:300px;color:var(--muted);text-align:center;gap:8px}
+.dp-ph .big{font-size:48px;opacity:.2}
+
+/* Detail sections */
+.ds{margin-bottom:14px}
+.ds h4{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:7px}
+.ds ul{list-style:none;display:flex;flex-direction:column;gap:3px}
+.ds ul li{font-size:12px;color:var(--text);display:flex;align-items:flex-start;gap:5px}
+.ds ul li::before{content:'→';color:var(--blue);flex-shrink:0}
+.div{height:1px;background:var(--border);margin:10px 0}
+.chip{display:inline-flex;align-items:center;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:600;border:1px solid;margin:2px;font-family:monospace}
+.chip-b{background:rgba(59,130,246,.1);color:var(--blue);border-color:rgba(59,130,246,.25)}
+.chip-g{background:rgba(16,185,129,.1);color:var(--green);border-color:rgba(16,185,129,.25)}
+.chip-c{background:rgba(6,182,212,.1);color:var(--cyan);border-color:rgba(6,182,212,.25)}
+.chip-y{background:rgba(245,158,11,.1);color:var(--yellow);border-color:rgba(245,158,11,.25)}
+.chip-r{background:rgba(239,68,68,.1);color:var(--red);border-color:rgba(239,68,68,.25)}
+.chip-p{background:rgba(139,92,246,.1);color:var(--purple);border-color:rgba(139,92,246,.25)}
+.kv{display:flex;align-items:baseline;gap:10px;padding:3px 0}
+.kv .k{font-family:monospace;font-size:11px;color:var(--yellow);min-width:130px;flex-shrink:0}
+.kv .v{font-size:11px;color:var(--text)}
+.kv .v code{font-family:monospace;color:var(--cyan)}
+
+/* ── MODULES TAB ────────────────────────────────────────── */
+.sec-hdr{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px;margin-top:22px;display:flex;align-items:center;gap:10px}
+.sec-hdr::after{content:'';flex:1;height:1px;background:var(--border)}
+.sec-hdr:first-child{margin-top:0}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;margin-bottom:8px}
+.mod-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px;cursor:pointer;transition:all .2s}
+.mod-card:hover{border-color:var(--blue);transform:translateY(-2px);box-shadow:0 4px 16px rgba(59,130,246,.12)}
+.mod-card h3{font-size:13px;font-weight:600;display:flex;align-items:center;gap:7px;margin-bottom:4px}
+.mod-card .mf{font-size:10px;font-family:monospace;color:var(--cyan);margin-bottom:6px}
+.mod-card p{font-size:11px;color:var(--muted);margin-bottom:10px}
+.tags{display:flex;flex-wrap:wrap;gap:4px}
+.fc{background:var(--s2);border:1px solid var(--border);border-radius:3px;padding:1px 6px;font-size:10px;font-family:monospace;color:var(--muted)}
+.fc.cls{color:var(--purple);border-color:rgba(139,92,246,.3);background:rgba(139,92,246,.05)}
+.fc.fn{color:var(--cyan);border-color:rgba(6,182,212,.3);background:rgba(6,182,212,.05)}
+.fc.const{color:var(--yellow);border-color:rgba(245,158,11,.3);background:rgba(245,158,11,.05)}
+
+/* ── DATA FLOW TAB ──────────────────────────────────────── */
+.df-layout{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.timeline{display:flex;flex-direction:column}
+.tl-step{display:flex;gap:14px}
+.tl-line{display:flex;flex-direction:column;align-items:center;width:28px;flex-shrink:0}
+.tl-dot{width:12px;height:12px;border-radius:50%;flex-shrink:0;z-index:1;margin-top:3px}
+.tl-vl{flex:1;width:2px;background:var(--border);min-height:20px}
+.tl-cnt{padding-bottom:22px;flex:1}
+.tl-cnt h4{font-size:13px;font-weight:600;margin-bottom:3px}
+.tl-cnt p{font-size:11px;color:var(--muted);margin-bottom:7px}
+.fmt-box{background:var(--s2);border:1px solid var(--border);border-radius:6px;padding:8px 12px;font-size:10px;font-family:monospace;color:var(--green);white-space:pre;overflow-x:auto}
+.df-table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.df-table-wrap h3{padding:12px 16px;background:var(--s2);border-bottom:1px solid var(--border);font-size:13px;font-weight:600}
+table.dft{width:100%;border-collapse:collapse;font-size:11px}
+table.dft th{text-align:left;padding:8px 12px;background:var(--s3);color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.5px}
+table.dft td{padding:8px 12px;border-top:1px solid var(--border);vertical-align:top}
+table.dft td:first-child{font-family:monospace;color:var(--cyan);white-space:nowrap}
+table.dft tr:hover td{background:rgba(255,255,255,.02)}
+
+/* ── CONFIG TAB ─────────────────────────────────────────── */
+.cfg-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cfg-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.cfg-hdr{padding:11px 16px;background:var(--s2);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.cfg-body{padding:12px 16px}
+.cfg-row{display:flex;align-items:baseline;gap:10px;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.cfg-row:last-child{border-bottom:none}
+.cfg-k{font-family:monospace;font-size:10px;color:var(--yellow);min-width:170px;flex-shrink:0}
+.cfg-v{font-size:11px;color:var(--text)}
+.cfg-v code{font-family:monospace;color:var(--cyan)}
+.cfg-v em{color:var(--muted);font-style:normal;font-size:10px}
+.sev-pill{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;font-weight:600;border:1px solid;margin:1px}
+.sev-clear{color:var(--blue);background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.3)}
+.sev-low{color:var(--green);background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3)}
+.sev-med{color:var(--yellow);background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3)}
+.sev-high{color:var(--orange);background:rgba(249,115,22,.1);border-color:rgba(249,115,22,.3)}
+.sev-crit{color:var(--red);background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3)}
+
+/* ── ANIMATIONS ─────────────────────────────────────────── */
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.ani{animation:fadeIn .25s ease-out}
+@keyframes dash{to{stroke-dashoffset:0}}
+
+/* ── RESPONSIVE ─────────────────────────────────────────── */
+@media(max-width:1000px){
+  .pipe-layout{grid-template-columns:1fr}
+  .df-layout{grid-template-columns:1fr}
+  .cfg-grid{grid-template-columns:1fr}
+}
+@media(max-width:700px){
+  .steps-row{flex-direction:column}
+  .step-arrow{transform:rotate(90deg)}
+  .hdr-badges{display:none}
+}
+
+/* Modal */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:14px;max-width:680px;width:90%;max-height:85vh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.modal-hdr{padding:18px 22px;background:var(--s2);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-hdr h2{font-size:16px;font-weight:600;display:flex;align-items:center;gap:10px}
+.modal-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:20px;padding:4px 8px;border-radius:6px}
+.modal-close:hover{background:var(--s3);color:var(--text)}
+.modal-body{padding:18px 22px;overflow-y:auto;flex:1}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-icon">🌊</div>
+  <div>
+    <h1>AlgaeGuard LLM</h1>
+    <p>HAB Early-Warning System — Sentinel-2 × LFM2.5-VL-450M</p>
+  </div>
+  <div class="hdr-badges">
+    <span class="bdg bdg-b">LFM2.5-VL-450M</span>
+    <span class="bdg bdg-g">LoRA SFT</span>
+    <span class="bdg bdg-p">Sentinel-2</span>
+    <span class="bdg bdg-y">6 HAB Zones</span>
+  </div>
+</header>
+
+<!-- TABS -->
+<nav class="tabs">
+  <button class="tbtn active" onclick="showTab('pipeline')">🔄 Pipeline</button>
+  <button class="tbtn" onclick="showTab('modules')">🗂 Modules</button>
+  <button class="tbtn" onclick="showTab('dataflow')">📊 Data Flow</button>
+  <button class="tbtn" onclick="showTab('config')">⚙️ Config</button>
+</nav>
+
+<!-- ═══════════════════════ PIPELINE TAB ═══════════════════════ -->
+<div id="tab-pipeline" class="panel active">
+  <div class="pipe-layout">
+
+    <!-- LEFT: Canvas -->
+    <div class="pipe-canvas">
+      <div class="sec-lbl">External Services</div>
+      <div class="ext-row">
+        <div class="ext-card" id="n-simsat" onclick="selectNode('simsat')">
+          <div class="eic">🛰️</div>
+          <div class="enm">SimSat API</div>
+          <div class="esc">localhost:9005</div>
+        </div>
+        <div class="ext-card" id="n-claude" onclick="selectNode('claude')">
+          <div class="eic">🤖</div>
+          <div class="enm">Claude API</div>
+          <div class="esc">claude-sonnet-4-6</div>
+        </div>
+      </div>
+
+      <!-- SVG connector lines from ext services to steps -->
+      <div class="conn-zone">
+        <svg viewBox="0 0 600 28" preserveAspectRatio="none">
+          <defs>
+            <marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L0,6 L8,3 z" fill="#475569"/>
+            </marker>
+          </defs>
+          <!-- SimSat → Step 01 -->
+          <line x1="80" y1="0" x2="80" y2="22" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ah)"/>
+          <!-- Claude → Step 03 -->
+          <line x1="250" y1="0" x2="360" y2="22" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#ah)"/>
+        </svg>
+      </div>
+
+      <div class="sec-lbl">Pipeline Steps — click any step for details</div>
+      <div class="steps-row">
+        <div class="step-wrap">
+          <div class="step-card" id="n-s1" onclick="selectNode('s1')">
+            <span class="step-num">01</span>
+            <div class="step-ic">📡</div>
+            <div class="step-nm">Extract</div>
+            <div class="step-sc">01_extract_simsat.py</div>
+          </div>
+        </div>
+        <span class="step-arrow">›</span>
+        <div class="step-wrap">
+          <div class="step-card" id="n-s2" onclick="selectNode('s2')">
+            <span class="step-num">02</span>
+            <div class="step-ic">🔬</div>
+            <div class="step-nm">Process</div>
+            <div class="step-sc">02_process_ndci.py</div>
+          </div>
+        </div>
+        <span class="step-arrow">›</span>
+        <div class="step-wrap">
+          <div class="step-card" id="n-s3" onclick="selectNode('s3')">
+            <span class="step-num">03</span>
+            <div class="step-ic">🧬</div>
+            <div class="step-nm">Augment</div>
+            <div class="step-sc">03_augment_claude.py</div>
+          </div>
+        </div>
+        <span class="step-arrow">›</span>
+        <div class="step-wrap">
+          <div class="step-card" id="n-s4" onclick="selectNode('s4')">
+            <span class="step-num">04</span>
+            <div class="step-ic">📦</div>
+            <div class="step-nm">Build JSONL</div>
+            <div class="step-sc">04_build_jsonl.py</div>
+          </div>
+        </div>
+        <span class="step-arrow">›</span>
+        <div class="step-wrap">
+          <div class="step-card" id="n-s5" onclick="selectNode('s5')">
+            <span class="step-num">05</span>
+            <div class="step-ic">✅</div>
+            <div class="step-nm">Validate</div>
+            <div class="step-sc">05_validate_dataset.py</div>
+          </div>
+        </div>
+        <span class="step-arrow">›</span>
+        <div class="step-wrap">
+          <div class="step-card" id="n-s6" onclick="selectNode('s6')">
+            <span class="step-num">06</span>
+            <div class="step-ic">🔥</div>
+            <div class="step-nm">Fine-tune</div>
+            <div class="step-sc">06_run_finetune.sh</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-row">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--muted);font-size:11px">
+          <span style="font-size:18px">↓</span>
+          <span>checkpoint-best</span>
+          <span style="font-size:18px">↓</span>
+        </div>
+        <div class="inf-card" id="n-infer" onclick="selectNode('infer')">
+          <div class="iic">🌍</div>
+          <div class="inm">Orbit Monitor</div>
+          <div class="isc">detect_bloom.py</div>
+        </div>
+        <span style="color:var(--muted);font-size:18px">›</span>
+        <div class="alrt-card" id="n-alerts" onclick="selectNode('alerts')">
+          <div class="iic">🚨</div>
+          <div class="inm">Bloom Alerts</div>
+          <div class="isc">alerts.jsonl</div>
+        </div>
+      </div>
+    </div><!-- /pipe-canvas -->
+
+    <!-- RIGHT: Detail panel -->
+    <div class="detail-panel">
+      <div class="dp-hdr" id="dp-hdr">
+        <div class="dic" id="dp-icon">🌊</div>
+        <h3 id="dp-title">AlgaeGuard Pipeline</h3>
+        <div class="dsub" id="dp-sub">Click any node to see details</div>
+      </div>
+      <div class="dp-body" id="dp-body">
+        <div class="dp-ph">
+          <div class="big">👆</div>
+          <div style="font-size:13px">Select a node</div>
+          <div style="font-size:11px">Click any box in the pipeline to explore its inputs, outputs, key functions, and parameters.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /pipe-layout -->
+</div><!-- /pipeline tab -->
+
+<!-- ═══════════════════════ MODULES TAB ════════════════════════ -->
+<div id="tab-modules" class="panel">
+
+  <div class="sec-hdr">Core Library — src/algaeguard/</div>
+  <div class="mod-grid">
+    <div class="mod-card" onclick="openModal('config')">
+      <h3><span>⚙️</span> config.py</h3>
+      <div class="mf">src/algaeguard/config.py</div>
+      <p>Central configuration singleton — loads all env vars, paths, SimSat params, NDCI thresholds, and training hyperparameters.</p>
+      <div class="tags">
+        <span class="fc cls">Config (class)</span>
+        <span class="fc const">cfg (singleton)</span>
+        <span class="fc const">HAB_LOCATIONS</span>
+        <span class="fc const">NDCI_THRESHOLDS</span>
+        <span class="fc const">SYSTEM_PROMPT</span>
+      </div>
+    </div>
+    <div class="mod-card" onclick="openModal('simsat_client')">
+      <h3><span>🛰️</span> simsat_client.py</h3>
+      <div class="mf">src/algaeguard/simsat_client.py</div>
+      <p>Thread-safe REST client for DPhi-Space SimSat API. Fetches Sentinel-2 multispectral bands with exponential-backoff retries.</p>
+      <div class="tags">
+        <span class="fc cls">SimSatClient</span>
+        <span class="fc fn">is_healthy()</span>
+        <span class="fc fn">get_position()</span>
+        <span class="fc fn">fetch_bands()</span>
+        <span class="fc fn">iter_location_samples()</span>
+        <span class="fc fn">weekly_timestamps()</span>
+      </div>
+    </div>
+    <div class="mod-card" onclick="openModal('spectral')">
+      <h3><span>🔬</span> spectral.py</h3>
+      <div class="mf">src/algaeguard/spectral.py</div>
+      <p>Remote sensing spectral indices (NDCI, FAI, NDWI, CI) plus bloom classification, colourmap rendering and contour overlays.</p>
+      <div class="tags">
+        <span class="fc fn">ndci()</span>
+        <span class="fc fn">fai()</span>
+        <span class="fc fn">ndwi()</span>
+        <span class="fc fn">cyano_index()</span>
+        <span class="fc fn">classify_bloom()</span>
+        <span class="fc fn">ndci_to_colormap()</span>
+        <span class="fc fn">overlay_bloom_contours()</span>
+        <span class="fc fn">eutrophication_index()</span>
+      </div>
+    </div>
+    <div class="mod-card" onclick="openModal('augmentation')">
+      <h3><span>🧬</span> augmentation.py</h3>
+      <div class="mf">src/algaeguard/augmentation.py</div>
+      <p>Perlin-noise synthetic bloom generator plus physics-respecting spectral augmentations (drift, cloud mask, temporal growth).</p>
+      <div class="tags">
+        <span class="fc cls">SyntheticBloomGenerator</span>
+        <span class="fc cls">SpectralAugmenter</span>
+        <span class="fc fn">generate()</span>
+        <span class="fc fn">intensity_scale()</span>
+        <span class="fc fn">bloom_drift()</span>
+        <span class="fc fn">partial_cloud_mask()</span>
+        <span class="fc fn">temporal_growth()</span>
+        <span class="fc fn">random_augment()</span>
+      </div>
+    </div>
+    <div class="mod-card" onclick="openModal('dataset_builder')">
+      <h3><span>📦</span> dataset_builder.py</h3>
+      <div class="mf">src/algaeguard/dataset_builder.py</div>
+      <p>Assembles LFM2.5-VL chat records from images + annotations, then performs stratified train/eval/holdout splitting.</p>
+      <div class="tags">
+        <span class="fc fn">build_chat_record()</span>
+        <span class="fc fn">stratified_split()</span>
+        <span class="fc fn">write_jsonl()</span>
+        <span class="fc fn">read_jsonl()</span>
+        <span class="fc fn">image_to_base64()</span>
+        <span class="fc fn">ndarray_to_base64()</span>
+        <span class="fc fn">print_split_stats()</span>
+      </div>
+    </div>
+    <div class="mod-card" onclick="openModal('validator')">
+      <h3><span>✅</span> validator.py</h3>
+      <div class="mf">src/algaeguard/validator.py</div>
+      <p>Pre-training dataset QA: validates format, schema, class balance, content keywords, image quality, token budget, and duplicates.</p>
+      <div class="tags">
+        <span class="fc cls">DatasetValidator</span>
+        <span class="fc cls">ValidationResult</span>
+        <span class="fc fn">validate()</span>
+        <span class="fc fn">_check_format()</span>
+        <span class="fc fn">_check_balance()</span>
+        <span class="fc fn">_check_images()</span>
+        <span class="fc fn">_check_tokens()</span>
+        <span class="fc fn">_check_duplicates()</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-hdr">Pipeline Scripts — scripts/</div>
+  <div class="mod-grid">
+    <div class="mod-card" onclick="openModal('s00')">
+      <h3><span>🎯</span> 00_run_pipeline.py</h3>
+      <div class="mf">scripts/00_run_pipeline.py</div>
+      <p>Master orchestrator — runs Steps 1–6 sequentially, handles failures, supports <code style="color:var(--cyan)">--synthetic-only</code> and <code style="color:var(--cyan)">--skip-finetune</code> flags.</p>
+      <div class="tags"><span class="fc fn">run_step()</span></div>
+    </div>
+    <div class="mod-card" onclick="selectNode('s1');showTab('pipeline')">
+      <h3><span>📡</span> 01_extract_simsat.py</h3>
+      <div class="mf">scripts/01_extract_simsat.py</div>
+      <p>Polls SimSat API for 6 HAB locations × 2 years weekly imagery, filters cloud cover, saves band arrays + RGB previews.</p>
+      <div class="tags"><span class="fc fn">save_sample()</span><span class="fc const">raw_index.csv</span></div>
+    </div>
+    <div class="mod-card" onclick="selectNode('s2');showTab('pipeline')">
+      <h3><span>🔬</span> 02_process_ndci.py</h3>
+      <div class="mf">scripts/02_process_ndci.py</div>
+      <p>Computes NDCI/FAI/NDWI, applies water mask, classifies severity, saves 256×256 JET colourmap PNGs for VLM input.</p>
+      <div class="tags"><span class="fc fn">process_one()</span><span class="fc const">processed_index.csv</span></div>
+    </div>
+    <div class="mod-card" onclick="selectNode('s3');showTab('pipeline')">
+      <h3><span>🧬</span> 03_augment_claude.py</h3>
+      <div class="mf">scripts/03_augment_claude.py</div>
+      <p>Generates synthetic NDCI maps with Perlin noise, obtains expert HAB annotations from Claude API, falls back to templates.</p>
+      <div class="tags"><span class="fc fn">get_claude_annotation()</span><span class="fc fn">get_template_annotation()</span></div>
+    </div>
+    <div class="mod-card" onclick="selectNode('s4');showTab('pipeline')">
+      <h3><span>📦</span> 04_build_jsonl.py</h3>
+      <div class="mf">scripts/04_build_jsonl.py</div>
+      <p>Loads real + synthetic samples, builds VLM chat records, applies stratified split (real-only eval/holdout).</p>
+      <div class="tags"><span class="fc fn">load_real_samples()</span><span class="fc fn">load_synthetic_samples()</span></div>
+    </div>
+    <div class="mod-card" onclick="selectNode('s5');showTab('pipeline')">
+      <h3><span>✅</span> 05_validate_dataset.py</h3>
+      <div class="mf">scripts/05_validate_dataset.py</div>
+      <p>Runs DatasetValidator on all three JSONL files, prints Rich report, exits with code 1 on errors to block fine-tuning.</p>
+      <div class="tags"><span class="fc const">--strict</span><span class="fc const">--file PATH</span></div>
+    </div>
+    <div class="mod-card" onclick="selectNode('s6');showTab('pipeline')">
+      <h3><span>🔥</span> 06_run_finetune.sh</h3>
+      <div class="mf">scripts/06_run_finetune.sh</div>
+      <p>Bash script — validates data, installs leap-finetune, detects GPU count, launches SFT (and optional DPO) training.</p>
+      <div class="tags"><span class="fc const">--dpo</span><span class="fc const">--multi-gpu</span></div>
+    </div>
+  </div>
+
+  <div class="sec-hdr">Inference Engine — inference/</div>
+  <div class="mod-grid">
+    <div class="mod-card" onclick="openModal('detect_bloom')">
+      <h3><span>🌍</span> detect_bloom.py</h3>
+      <div class="mf">inference/detect_bloom.py</div>
+      <p>Loads fine-tuned LFM2.5-VL, runs VLM inference on NDCI colormaps, houses OrbitMonitor for continuous satellite pass detection.</p>
+      <div class="tags">
+        <span class="fc cls">OrbitMonitor</span>
+        <span class="fc fn">load_model()</span>
+        <span class="fc fn">run_inference()</span>
+        <span class="fc fn">_is_over_hab_zone()</span>
+        <span class="fc fn">_process_pass()</span>
+      </div>
+    </div>
+    <div class="mod-card" onclick="openModal('orbit_trigger')">
+      <h3><span>🔭</span> orbit_trigger.py</h3>
+      <div class="mf">inference/orbit_trigger.py</div>
+      <p>Thin CLI wrapper that loads the model, creates OrbitMonitor, and enters the continuous monitoring loop. Used as a scheduled trigger.</p>
+      <div class="tags"><span class="fc const">--model PATH</span><span class="fc const">--simsat-live</span><span class="fc const">--demo</span></div>
+    </div>
+  </div>
+
+  <div class="sec-hdr">Tests — tests/</div>
+  <div class="mod-grid">
+    <div class="mod-card">
+      <h3><span>🧪</span> test_spectral.py</h3>
+      <div class="mf">tests/test_spectral.py</div>
+      <p>Unit tests for NDCI/FAI/NDWI computations, bloom classification, colormap rendering, and NaN/zero-denominator edge cases.</p>
+      <div class="tags"><span class="fc cls">TestNDCI</span><span class="fc cls">TestClassifyBloom</span><span class="fc cls">TestColormap</span></div>
+    </div>
+    <div class="mod-card">
+      <h3><span>🧪</span> test_augmentation.py</h3>
+      <div class="mf">tests/test_augmentation.py</div>
+      <p>Tests synthetic generator NDCI ranges, severity–NDCI correlation, deterministic seeding, and spectral augmentation transforms.</p>
+      <div class="tags"><span class="fc cls">TestSyntheticBloomGenerator</span><span class="fc cls">TestSpectralAugmenter</span></div>
+    </div>
+    <div class="mod-card">
+      <h3><span>🧪</span> test_dataset_builder.py</h3>
+      <div class="mf">tests/test_dataset_builder.py</div>
+      <p>Tests 80/10/10 split ratios, no-data-leakage between splits, real_only_eval filtering, message structure, and metadata fields.</p>
+      <div class="tags"><span class="fc cls">TestStratifiedSplit</span><span class="fc cls">TestBuildChatRecord</span></div>
+    </div>
+  </div>
+
+</div><!-- /modules tab -->
+
+<!-- ═══════════════════════ DATA FLOW TAB ══════════════════════ -->
+<div id="tab-dataflow" class="panel">
+  <div class="df-layout">
+
+    <!-- Left: Timeline -->
+    <div>
+      <div class="sec-hdr" style="margin-top:0">Data Transformation Timeline</div>
+      <div class="timeline">
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--purple)"></div><div class="tl-vl"></div></div>
+          <div class="tl-cnt">
+            <h4>Sentinel-2 Bands (SimSat API)</h4>
+            <p>SimSatClient fetches raw multispectral imagery for each HAB location and timestamp.</p>
+            <div class="fmt-box">bands: np.ndarray  shape=(H, W, 5)  dtype=float32
+channels: [B04_Red, B05_RedEdge, B08_NIR, B03_Green, B02_Blue]
+wavelengths: [665nm, 705nm, 842nm, 560nm, 490nm]
+cloud_pct: float  (skip if > 20%)
+→ saved as  data/raw/{loc}_{date}_bands.npy</div>
+          </div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-vl"></div></div>
+          <div class="tl-cnt">
+            <h4>Spectral Indices</h4>
+            <p>spectral.py computes three remote-sensing indices from raw bands.</p>
+            <div class="fmt-box">NDCI = (B05 - B04) / (B05 + B04)   # bloom signal > 0.10
+FAI  = B08 - B04 - slope*(B05-B04)  # sunglint-robust
+NDWI = (B03 - B08) / (B03 + B08)   # water mask > 0.1
+water_mask: bool array (land pixels set to NaN)
+→ saved as  data/raw/{loc}_{date}_ndci.npy</div>
+          </div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--yellow)"></div><div class="tl-vl"></div></div>
+          <div class="tl-cnt">
+            <h4>Bloom Classification</h4>
+            <p>classify_bloom() maps NDCI statistics to one of five severity levels.</p>
+            <div class="fmt-box">severity: CLEAR | LOW | MEDIUM | HIGH | CRITICAL
+{
+  ndci_mean: float,  ndci_max: float,
+  bloom_pct: float,  severe_pct: float,  fai_pct: float
+}
+→ logged in  data/raw/raw_index.csv</div>
+          </div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--cyan)"></div><div class="tl-vl"></div></div>
+          <div class="tl-cnt">
+            <h4>Colourmap Images (VLM Input)</h4>
+            <p>ndci_to_colormap() converts float NDCI arrays to 256×256 JET PNG images for the vision model.</p>
+            <div class="fmt-box">shape: (256, 256, 3)  dtype=uint8  encoding=BGR
+colourmap: JET (blue=clear water → red=dense bloom)
+NaN pixels (land) → black (0,0,0)
+→ saved as  data/processed/{stem}_cmap.png
+→ also:     data/processed/{stem}_contour.png</div>
+          </div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--green)"></div><div class="tl-vl"></div></div>
+          <div class="tl-cnt">
+            <h4>Synthetic Data (Perlin Noise)</h4>
+            <p>SyntheticBloomGenerator creates 275 synthetic NDCI maps (55 per severity) with realistic bloom morphology.</p>
+            <div class="fmt-box">Perlin-noise water background + elliptical bloom patches
+  → severity controls NDCI range + patch count
+55 samples × 5 severities = 275 synthetic images
+→ annotated by Claude API or template fallback
+→ saved in  data/augmented/syn_{sev}_{i:04d}_cmap.png</div>
+          </div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--orange)"></div><div class="tl-vl"></div></div>
+          <div class="tl-cnt">
+            <h4>JSONL Chat Records</h4>
+            <p>dataset_builder.py wraps each image + annotation into an LFM2.5-VL compatible chat record.</p>
+            <div class="fmt-box">{
+  "messages": [
+    {"role":"system","content":"You are AlgaeGuard..."},
+    {"role":"user","content":[
+      {"type":"image_url","image_url":{"url":"data:image/png;base64,..."}},
+      {"type":"text","text":"Location: Lake Erie\nNDCI Mean: 0.187..."}
+    ]},
+    {"role":"assistant","content":"BLOOM ASSESSMENT — Status: HIGH..."}
+  ],
+  "metadata": {severity, location, ndci_mean, bloom_pct, source}
+}</div>
+          </div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--red)"></div><div class="tl-vl"></div></div>
+          <div class="tl-cnt">
+            <h4>Stratified Splits</h4>
+            <p>Stratified by severity — real samples go into all three splits; synthetic samples go to train only.</p>
+            <div class="fmt-box">data/train.jsonl   ~420 records  (80% real + ALL synthetic)
+data/eval.jsonl    ~80 records   (10% real only)
+data/holdout.jsonl ~50 records   (10% real only, blind test)</div>
+          </div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--purple)"></div><div class="tl-vl"></div></div>
+          <div class="tl-cnt">
+            <h4>Fine-tuned LFM2.5-VL + LoRA</h4>
+            <p>Leap fine-tune trains LFM2.5-VL-450M with LoRA adapters over 5 epochs, saves best checkpoint by eval loss.</p>
+            <div class="fmt-box">outputs/algaeguard_sft/checkpoint-best/
+  ├── adapter_config.json   (LoRA r=16, alpha=32)
+  ├── adapter_model.bin
+  └── tokenizer files</div>
+          </div>
+        </div>
+
+        <div class="tl-step">
+          <div class="tl-line"><div class="tl-dot" style="background:var(--green)"></div></div>
+          <div class="tl-cnt">
+            <h4>Live Bloom Alerts</h4>
+            <p>OrbitMonitor polls SimSat position every 30 s, triggers inference over HAB zones, logs structured alerts.</p>
+            <div class="fmt-box">{
+  "timestamp": "2023-07-15T12:34:56",
+  "location": "lake_erie",
+  "severity": "CRITICAL",
+  "ndci_mean": 0.31,
+  "bloom_pct": 38.5,
+  "assessment": "BLOOM ASSESSMENT — Status: CRITICAL...",
+  "action_needed": true
+}
+→ appended to  outputs/alerts.jsonl</div>
+          </div>
+        </div>
+
+      </div>
+    </div><!-- /timeline -->
+
+    <!-- Right: format table -->
+    <div>
+      <div class="sec-hdr" style="margin-top:0">File Formats & Directories</div>
+      <div class="df-table-wrap">
+        <h3>📁 Output Files by Pipeline Step</h3>
+        <table class="dft">
+          <thead><tr><th>File / Pattern</th><th>Format</th><th>Step</th></tr></thead>
+          <tbody>
+            <tr><td>data/raw/{loc}_{date}_bands.npy</td><td>float32 (H,W,5)</td><td>01</td></tr>
+            <tr><td>data/raw/{loc}_{date}_ndci.npy</td><td>float32 (H,W)</td><td>01</td></tr>
+            <tr><td>data/raw/{loc}_{date}_rgb.png</td><td>PNG 256×256 RGB</td><td>01</td></tr>
+            <tr><td>data/raw/raw_index.csv</td><td>CSV metadata</td><td>01</td></tr>
+            <tr><td>data/processed/{stem}_ndci.npy</td><td>float32 water-masked</td><td>02</td></tr>
+            <tr><td>data/processed/{stem}_cmap.png</td><td>PNG 256×256 JET BGR</td><td>02</td></tr>
+            <tr><td>data/processed/{stem}_contour.png</td><td>PNG RGB+contours</td><td>02</td></tr>
+            <tr><td>data/processed/processed_index.csv</td><td>CSV with severity</td><td>02</td></tr>
+            <tr><td>data/augmented/syn_{sev}_{i}_cmap.png</td><td>PNG 256×256 JET</td><td>03</td></tr>
+            <tr><td>data/augmented/syn_{sev}_{i}_ndci.npy</td><td>float32 (H,W)</td><td>03</td></tr>
+            <tr><td>data/augmented_index.json</td><td>JSON array</td><td>03</td></tr>
+            <tr><td>data/train.jsonl</td><td>JSONL chat records</td><td>04</td></tr>
+            <tr><td>data/eval.jsonl</td><td>JSONL chat records</td><td>04</td></tr>
+            <tr><td>data/holdout.jsonl</td><td>JSONL chat records</td><td>04</td></tr>
+            <tr><td>outputs/algaeguard_sft/checkpoint-best/</td><td>LoRA adapters</td><td>06</td></tr>
+            <tr><td>outputs/alerts.jsonl</td><td>JSONL alert stream</td><td>Infer</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:16px" class="df-table-wrap">
+        <h3>🌡️ Severity Thresholds (NDCI)</h3>
+        <table class="dft">
+          <thead><tr><th>Level</th><th>NDCI ≥</th><th>Bloom %</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><span class="sev-pill sev-clear">CLEAR</span></td><td>–</td><td>&lt;1%</td><td>Normal monitoring</td></tr>
+            <tr><td><span class="sev-pill sev-low">LOW</span></td><td>0.05</td><td>1–5%</td><td>Increase monitoring</td></tr>
+            <tr><td><span class="sev-pill sev-med">MEDIUM</span></td><td>0.10</td><td>5–15%</td><td>Caution advisory</td></tr>
+            <tr><td><span class="sev-pill sev-high">HIGH</span></td><td>0.18</td><td>15–30%</td><td>Utility alert</td></tr>
+            <tr><td><span class="sev-pill sev-crit">CRITICAL</span></td><td>0.25</td><td>&gt;30%</td><td>Emergency response</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="margin-top:16px" class="df-table-wrap">
+        <h3>📡 Sentinel-2 Bands Used</h3>
+        <table class="dft">
+          <thead><tr><th>Band</th><th>Name</th><th>Wavelength</th><th>Used in</th></tr></thead>
+          <tbody>
+            <tr><td>B02</td><td>Blue</td><td>490 nm</td><td>RGB preview</td></tr>
+            <tr><td>B03</td><td>Green</td><td>560 nm</td><td>NDWI, RGB</td></tr>
+            <tr><td>B04</td><td>Red</td><td>665 nm</td><td>NDCI, FAI, RGB</td></tr>
+            <tr><td>B05</td><td>Red Edge</td><td>705 nm</td><td>NDCI, FAI, CI</td></tr>
+            <tr><td>B08</td><td>NIR</td><td>842 nm</td><td>FAI, NDWI</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /dataflow tab -->
+
+<!-- ═══════════════════════ CONFIG TAB ═════════════════════════ -->
+<div id="tab-config" class="panel">
+  <div class="cfg-grid">
+
+    <div class="cfg-card">
+      <div class="cfg-hdr">🛰️ SimSat API Config</div>
+      <div class="cfg-body">
+        <div class="cfg-row"><span class="cfg-k">SIMSAT_API_URL</span><span class="cfg-v"><code>http://host.docker.internal:9005</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">SIMSAT_SIZE_KM</span><span class="cfg-v"><code>10.0</code> km per pixel</span></div>
+        <div class="cfg-row"><span class="cfg-k">SIMSAT_CLOUD_THRESHOLD_PCT</span><span class="cfg-v"><code>20.0</code> % (skip if exceeded)</span></div>
+        <div class="cfg-row"><span class="cfg-k">SIMSAT_WINDOW_SECONDS</span><span class="cfg-v"><code>864000</code> <em>(10 days)</em></span></div>
+        <div class="cfg-row"><span class="cfg-k">Spectral Bands</span><span class="cfg-v"><code>B04, B05, B08, B03, B02</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">Extraction Years</span><span class="cfg-v"><code>2</code> years of weekly imagery</span></div>
+        <div class="cfg-row"><span class="cfg-k">Start Date</span><span class="cfg-v"><code>2022-01-01</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">Image Size</span><span class="cfg-v"><code>256 × 256</code> pixels</span></div>
+      </div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-hdr">📍 HAB Monitoring Locations</div>
+      <div class="cfg-body">
+        <div class="cfg-row"><span class="cfg-k">Lake Erie</span><span class="cfg-v"><code>41.66°N, 83.55°W</code> — 500K at risk</span></div>
+        <div class="cfg-row"><span class="cfg-k">Lake Taihu</span><span class="cfg-v"><code>31.2°N, 120.1°E</code> — China</span></div>
+        <div class="cfg-row"><span class="cfg-k">Chesapeake Bay</span><span class="cfg-v"><code>37.0°N, 76.2°W</code> — US East</span></div>
+        <div class="cfg-row"><span class="cfg-k">Lake Okeechobee</span><span class="cfg-v"><code>26.9°N, 80.8°W</code> — Florida</span></div>
+        <div class="cfg-row"><span class="cfg-k">Curonian Lagoon</span><span class="cfg-v"><code>55.4°N, 21.1°E</code> — Baltic</span></div>
+        <div class="cfg-row"><span class="cfg-k">Murray-Darling</span><span class="cfg-v"><code>34.0°S, 141.9°E</code> — Australia</span></div>
+        <div class="cfg-row"><span class="cfg-k">Detection Radius</span><span class="cfg-v"><code>100 km</code> per zone</span></div>
+      </div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-hdr">📊 Dataset Configuration</div>
+      <div class="cfg-body">
+        <div class="cfg-row"><span class="cfg-k">N_SYNTHETIC_PER_CLASS</span><span class="cfg-v"><code>55</code> × 5 severities = 275</span></div>
+        <div class="cfg-row"><span class="cfg-k">TRAIN_SPLIT</span><span class="cfg-v"><code>0.80</code> (real + all synthetic)</span></div>
+        <div class="cfg-row"><span class="cfg-k">EVAL_SPLIT</span><span class="cfg-v"><code>0.10</code> (real only)</span></div>
+        <div class="cfg-row"><span class="cfg-k">HOLDOUT_SPLIT</span><span class="cfg-v"><code>0.10</code> (real only, blind)</span></div>
+        <div class="cfg-row"><span class="cfg-k">real_only_eval</span><span class="cfg-v"><code>True</code> <em>— no synthetic in eval</em></span></div>
+        <div class="cfg-row"><span class="cfg-k">Target train size</span><span class="cfg-v"><code>~420</code> records</span></div>
+        <div class="cfg-row"><span class="cfg-k">Target eval size</span><span class="cfg-v"><code>~80</code> records</span></div>
+        <div class="cfg-row"><span class="cfg-k">Target holdout</span><span class="cfg-v"><code>~50</code> records</span></div>
+      </div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-hdr">🔥 SFT Training Hyperparameters</div>
+      <div class="cfg-body">
+        <div class="cfg-row"><span class="cfg-k">BASE_MODEL</span><span class="cfg-v"><code>liquid-ai/LFM2.5-VL-450M</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">training_type</span><span class="cfg-v"><code>sft</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">NUM_EPOCHS</span><span class="cfg-v"><code>5</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">LEARNING_RATE</span><span class="cfg-v"><code>2e-5</code> (cosine scheduler)</span></div>
+        <div class="cfg-row"><span class="cfg-k">BATCH_SIZE</span><span class="cfg-v"><code>2</code> per device</span></div>
+        <div class="cfg-row"><span class="cfg-k">gradient_accumulation</span><span class="cfg-v"><code>8</code> steps → eff. batch 16</span></div>
+        <div class="cfg-row"><span class="cfg-k">warmup_ratio</span><span class="cfg-v"><code>0.05</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">weight_decay</span><span class="cfg-v"><code>0.01</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">max_seq_length</span><span class="cfg-v"><code>2048</code> tokens</span></div>
+        <div class="cfg-row"><span class="cfg-k">bf16</span><span class="cfg-v"><code>true</code> (GPU) / <code>false</code> (CPU)</span></div>
+        <div class="cfg-row"><span class="cfg-k">image_resolution</span><span class="cfg-v"><code>256</code> px, <code>1</code> tile max</span></div>
+      </div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-hdr">🔧 LoRA (PEFT) Config</div>
+      <div class="cfg-body">
+        <div class="cfg-row"><span class="cfg-k">method</span><span class="cfg-v"><code>lora</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">LORA_RANK (r)</span><span class="cfg-v"><code>16</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">lora_alpha</span><span class="cfg-v"><code>32</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">lora_dropout</span><span class="cfg-v"><code>0.05</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">target_modules</span><span class="cfg-v"><code>q,k,v,o,gate,up,down _proj</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">task_type</span><span class="cfg-v"><code>CAUSAL_LM</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">gradient_checkpointing</span><span class="cfg-v"><code>true</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">use_liger_kernel</span><span class="cfg-v"><code>true</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">report_to</span><span class="cfg-v"><code>wandb</code></span></div>
+      </div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-hdr">🔄 DPO Config (optional)</div>
+      <div class="cfg-body">
+        <div class="cfg-row"><span class="cfg-k">training_type</span><span class="cfg-v"><code>dpo</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">base model</span><span class="cfg-v"><code>outputs/algaeguard_sft/checkpoint-best</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">dataset</span><span class="cfg-v"><code>data/dpo_pairs.jsonl</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">NUM_EPOCHS</span><span class="cfg-v"><code>2</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">LEARNING_RATE</span><span class="cfg-v"><code>5e-7</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">beta (KL penalty)</span><span class="cfg-v"><code>0.1</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">loss_type</span><span class="cfg-v"><code>sigmoid</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">LoRA rank</span><span class="cfg-v"><code>8</code> (reduced from SFT)</span></div>
+      </div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-hdr">🤖 Claude API Config</div>
+      <div class="cfg-body">
+        <div class="cfg-row"><span class="cfg-k">CLAUDE_MODEL</span><span class="cfg-v"><code>claude-sonnet-4-6</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">Role</span><span class="cfg-v">Expert HAB annotation generation</span></div>
+        <div class="cfg-row"><span class="cfg-k">Input</span><span class="cfg-v">NDCI colourmap image + metadata</span></div>
+        <div class="cfg-row"><span class="cfg-k">Output</span><span class="cfg-v">Expert assessment &lt; 200 words</span></div>
+        <div class="cfg-row"><span class="cfg-k">Rate limit delay</span><span class="cfg-v"><code>0.3 s</code> between calls</span></div>
+        <div class="cfg-row"><span class="cfg-k">Fallback</span><span class="cfg-v">Template annotations (--no-api)</span></div>
+      </div>
+    </div>
+
+    <div class="cfg-card">
+      <div class="cfg-hdr">🌍 Live Inference Config</div>
+      <div class="cfg-body">
+        <div class="cfg-row"><span class="cfg-k">poll_interval</span><span class="cfg-v"><code>30 s</code> between position polls</span></div>
+        <div class="cfg-row"><span class="cfg-k">HAB zone radius</span><span class="cfg-v"><code>100 km</code> geodesic</span></div>
+        <div class="cfg-row"><span class="cfg-k">max_new_tokens</span><span class="cfg-v"><code>350</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">do_sample</span><span class="cfg-v"><code>false</code> (greedy decode)</span></div>
+        <div class="cfg-row"><span class="cfg-k">device</span><span class="cfg-v">GPU if available → CPU fallback</span></div>
+        <div class="cfg-row"><span class="cfg-k">alert_output</span><span class="cfg-v"><code>outputs/alerts.jsonl</code></span></div>
+        <div class="cfg-row"><span class="cfg-k">dedup strategy</span><span class="cfg-v">location + hour key</span></div>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /config tab -->
+
+<!-- ═══════════════ MODULE DETAIL MODAL ═══════════════ -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <div class="modal-hdr">
+      <h2 id="modal-title">Module Detail</h2>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// ─── TAB SWITCHING ────────────────────────────────────────────
+function showTab(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  const labels={pipeline:'🔄 Pipeline',modules:'🗂 Modules',dataflow:'📊 Data Flow',config:'⚙️ Config'};
+  document.querySelectorAll('.tbtn').forEach(b=>{
+    if(b.textContent.trim()===labels[id]) b.classList.add('active');
+  });
+}
+
+// ─── NODE DATA ────────────────────────────────────────────────
+const nodes = {
+  simsat:{
+    icon:'🛰️', name:'SimSat API', sub:'DPhi-Space Sentinel-2 Simulator · localhost:9005',
+    html:`
+      <div class="ds"><h4>What it provides</h4><ul>
+        <li>Simulated Sentinel-2 multispectral imagery at any lat/lon + timestamp</li>
+        <li>5 spectral bands: B02 Blue, B03 Green, B04 Red, B05 RedEdge, B08 NIR</li>
+        <li>Cloud cover percentage metadata per image</li>
+        <li>Current satellite position (lat/lon) for orbit monitoring</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>REST Endpoints</h4><ul>
+        <li><code class="chip chip-c">GET /health</code> — service liveness check</li>
+        <li><code class="chip chip-c">GET /position</code> — current satellite lat/lon/timestamp</li>
+        <li><code class="chip chip-c">GET /image</code> — fetch bands at location + time</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>SimSatClient Features</h4><ul>
+        <li>Thread-safe with exponential backoff retries (3×, codes 429/5xx)</li>
+        <li><code>wait_until_healthy()</code> blocks until API is responsive</li>
+        <li><code>iter_location_samples()</code> yields cloud-free weekly samples for N years</li>
+        <li>Cloud threshold: skip images where cloud_pct &gt; 20%</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>HAB Monitoring Zones</h4>
+        <span class="chip chip-c">Lake Erie</span><span class="chip chip-c">Lake Taihu</span>
+        <span class="chip chip-c">Chesapeake Bay</span><span class="chip chip-c">Lake Okeechobee</span>
+        <span class="chip chip-c">Curonian Lagoon</span><span class="chip chip-c">Murray-Darling</span>
+      </div>`
+  },
+  claude:{
+    icon:'🤖', name:'Anthropic Claude API', sub:'claude-sonnet-4-6 · Expert HAB Annotation',
+    html:`
+      <div class="ds"><h4>Role in pipeline</h4><ul>
+        <li>Generates expert Harmful Algal Bloom assessments for synthetic training data</li>
+        <li>Input: 256×256 NDCI colourmap image + location/date/statistics</li>
+        <li>Output: structured &lt;200-word expert assessment per image</li>
+        <li>Rate limited: 0.3 s delay between API calls</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Prompt structure</h4><ul>
+        <li>System: "You are AlgaeGuard, autonomous satellite AI for HAB early-warning…"</li>
+        <li>User: NDCI colourmap image + location/date/ndci_mean/bloom_pct context</li>
+        <li>Response: severity verdict, statistics, action recommendation</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Fallback (--no-api)</h4><ul>
+        <li>Template annotations per severity level used when API unavailable</li>
+        <li>Templates include {ndci_mean} and {bloom_pct} placeholder substitution</li>
+        <li>Marked as source="synthetic_template" vs "synthetic_claude"</li>
+      </ul></div>`
+  },
+  s1:{
+    icon:'📡', name:'Step 01 — Extract SimSat', sub:'scripts/01_extract_simsat.py',
+    html:`
+      <div class="ds"><h4>What it does</h4><ul>
+        <li>Polls SimSat API for 6 HAB locations across 2 years of weekly imagery</li>
+        <li>Skips images with cloud_pct &gt; 20%</li>
+        <li>Computes NDCI/FAI/NDWI and classifies bloom severity per image</li>
+        <li>Saves raw band arrays + NDCI arrays + RGB preview PNGs</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Key function</h4><ul>
+        <li><code>save_sample(bands, stats, stem, output_dir)</code></li>
+        <li>Saves <code>{stem}_bands.npy</code> — raw (H,W,5) float32</li>
+        <li>Saves <code>{stem}_ndci.npy</code> — computed NDCI index</li>
+        <li>Saves <code>{stem}_rgb.png</code> — B04,B03,B02 normalised preview</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Outputs</h4>
+        <span class="chip chip-g">data/raw/{loc}_{date}_bands.npy</span>
+        <span class="chip chip-g">data/raw/{loc}_{date}_ndci.npy</span>
+        <span class="chip chip-g">data/raw/{loc}_{date}_rgb.png</span>
+        <span class="chip chip-g">data/raw/raw_index.csv</span>
+      </div>
+      <div class="div"></div>
+      <div class="ds"><h4>CLI flags</h4><ul>
+        <li><code>--n-samples N</code> limit samples per location (testing)</li>
+        <li><code>--years Y</code> years of weekly imagery (default 2)</li>
+        <li><code>--cloud-max PCT</code> cloud threshold override</li>
+      </ul></div>`
+  },
+  s2:{
+    icon:'🔬', name:'Step 02 — Process NDCI', sub:'scripts/02_process_ndci.py',
+    html:`
+      <div class="ds"><h4>What it does</h4><ul>
+        <li>Reads every <code>*_bands.npy</code> from data/raw/</li>
+        <li>Computes NDCI, FAI, NDWI from the 5 spectral bands</li>
+        <li>Builds water mask: NDWI &gt; 0.1 (NaN-masks land pixels)</li>
+        <li>Classifies bloom severity using NDCI thresholds</li>
+        <li>Exports 256×256 JET colourmap PNG — primary VLM input image</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Spectral formulas</h4><ul>
+        <li><b>NDCI</b> = (B05 − B04) / (B05 + B04) · bloom signal &gt; 0.10</li>
+        <li><b>FAI</b> = B08 − B04 − slope×(B05−B04) · sunglint-robust</li>
+        <li><b>NDWI</b> = (B03 − B08) / (B03 + B08) · water &gt; 0.1</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Outputs per sample</h4>
+        <span class="chip chip-g">data/processed/{stem}_ndci.npy</span>
+        <span class="chip chip-g">data/processed/{stem}_cmap.png</span>
+        <span class="chip chip-g">data/processed/{stem}_contour.png</span>
+        <span class="chip chip-g">data/processed/processed_index.csv</span>
+      </div>`
+  },
+  s3:{
+    icon:'🧬', name:'Step 03 — Augment + Annotate', sub:'scripts/03_augment_claude.py',
+    html:`
+      <div class="ds"><h4>What it does</h4><ul>
+        <li>Generates 275 synthetic NDCI maps (55 per severity level) using Perlin noise</li>
+        <li>Each map has realistic bloom morphology: elliptical patches with cosine falloff</li>
+        <li>Calls Claude API to produce expert HAB annotations for each image</li>
+        <li>Falls back to template annotations if API unavailable (--no-api)</li>
+        <li>Optionally augments real samples (--augment-real) with spectral transforms</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>SyntheticBloomGenerator params</h4><ul>
+        <li>CLEAR: NDCI ∈ (−0.15, 0.04), 0 patches</li>
+        <li>LOW: NDCI ∈ (0.05, 0.12), 1–2 patches</li>
+        <li>MEDIUM: NDCI ∈ (0.10, 0.20), 2–4 patches</li>
+        <li>HIGH: NDCI ∈ (0.18, 0.30), 3–6 patches</li>
+        <li>CRITICAL: NDCI ∈ (0.25, 0.48), 5–10 patches</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>SpectralAugmenter transforms</h4><ul>
+        <li><code>intensity_scale()</code> — 0.6×–1.8× bloom density</li>
+        <li><code>bloom_drift()</code> — ±30 px wind-driven translation</li>
+        <li><code>partial_cloud_mask()</code> — 5–18% Gaussian cloud patches</li>
+        <li><code>temporal_growth()</code> — dilate + 1.1–1.5× intensity</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Outputs</h4>
+        <span class="chip chip-g">data/augmented/syn_{sev}_{i}_cmap.png</span>
+        <span class="chip chip-g">data/augmented/syn_{sev}_{i}_ndci.npy</span>
+        <span class="chip chip-g">data/augmented_index.json</span>
+      </div>`
+  },
+  s4:{
+    icon:'📦', name:'Step 04 — Build JSONL', sub:'scripts/04_build_jsonl.py',
+    html:`
+      <div class="ds"><h4>What it does</h4><ul>
+        <li>Loads real samples from processed_index.csv + synthetic from augmented_index.json</li>
+        <li>Encodes each colourmap PNG as base64</li>
+        <li>Builds LFM2.5-VL-compatible chat records (system/user[image+text]/assistant)</li>
+        <li>Applies stratified split by severity class</li>
+        <li>Real-only eval: eval and holdout contain ONLY simsat_real samples</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Chat record structure</h4><ul>
+        <li>system: AlgaeGuard system prompt</li>
+        <li>user: image_url (base64 PNG) + text context (location/date/NDCI stats)</li>
+        <li>assistant: "BLOOM ASSESSMENT — Status: {severity}…"</li>
+        <li>metadata: severity, location, timestamp, ndci_mean, bloom_pct, source</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Data sources tracked</h4>
+        <span class="chip chip-b">simsat_real</span>
+        <span class="chip chip-p">synthetic_claude</span>
+        <span class="chip chip-y">synthetic_template</span>
+        <span class="chip chip-c">augmented</span>
+      </div>
+      <div class="div"></div>
+      <div class="ds"><h4>Outputs</h4>
+        <span class="chip chip-g">data/train.jsonl (~420 records)</span>
+        <span class="chip chip-g">data/eval.jsonl (~80 records)</span>
+        <span class="chip chip-g">data/holdout.jsonl (~50 records)</span>
+      </div>`
+  },
+  s5:{
+    icon:'✅', name:'Step 05 — Validate Dataset', sub:'scripts/05_validate_dataset.py',
+    html:`
+      <div class="ds"><h4>What it does</h4><ul>
+        <li>Runs DatasetValidator on train.jsonl, eval.jsonl, holdout.jsonl</li>
+        <li>Exits with code 1 on any blocking error (prevents fine-tuning)</li>
+        <li>Prints Rich-formatted validation report to stdout</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>7 validation checks</h4><ul>
+        <li><b>format</b> — role sequence (sys/user/assistant), content types, min response length ≥ 50 chars</li>
+        <li><b>schema</b> — required metadata keys, valid severity/source values</li>
+        <li><b>balance</b> — class imbalance ratio warning if &gt; 4× most/least frequent</li>
+        <li><b>content</b> — severity keywords must appear in assistant response</li>
+        <li><b>images</b> — base64 decodable, correct dims, not blank (std &gt; 1.0)</li>
+        <li><b>tokens</b> — within 2000-token context limit (4 chars ≈ 1 token)</li>
+        <li><b>duplicates</b> — no duplicate images by MD5(base64)</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Severity keywords required</h4><ul>
+        <li>CRITICAL → [critical, emergency, immediate]</li>
+        <li>HIGH → [high, alert, utility, recommend]</li>
+        <li>MEDIUM → [medium, caution, monitor]</li>
+        <li>LOW → [low]</li>
+        <li>CLEAR → [clear, no bloom, normal]</li>
+      </ul></div>`
+  },
+  s6:{
+    icon:'🔥', name:'Step 06 — Fine-tune LFM2.5-VL', sub:'scripts/06_run_finetune.sh',
+    html:`
+      <div class="ds"><h4>What it does</h4><ul>
+        <li>Validates data files exist, re-runs Step 5 as safety gate</li>
+        <li>Installs leap-finetune from GitHub if needed</li>
+        <li>Detects GPU count (patches config for CPU if no GPU found)</li>
+        <li>Launches supervised fine-tuning on LFM2.5-VL-450M with LoRA</li>
+        <li>Saves best checkpoint by eval loss every epoch</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Training command (single GPU)</h4><ul>
+        <li><code>leap-finetune train --config configs/algaeguard_sft.yaml</code></li>
+      </ul></div>
+      <div class="ds"><h4>Training command (multi-GPU)</h4><ul>
+        <li><code>torchrun --nproc_per_node=N -m leap_finetune.train …</code></li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Key hyperparameters</h4><ul>
+        <li>Epochs: 5 · LR: 2e-5 (cosine) · Batch: 2 × 8 accumulation = 16</li>
+        <li>LoRA r=16, alpha=32, dropout=0.05</li>
+        <li>bf16 precision (GPU), float32 fallback (CPU)</li>
+        <li>liger_kernel + gradient_checkpointing for memory efficiency</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Outputs</h4>
+        <span class="chip chip-g">outputs/algaeguard_sft/checkpoint-best/</span>
+        <span class="chip chip-g">outputs/algaeguard_sft/checkpoint-{1,2,3}/</span>
+      </div>`
+  },
+  infer:{
+    icon:'🌍', name:'Orbit Monitor — Live Inference', sub:'inference/detect_bloom.py',
+    html:`
+      <div class="ds"><h4>What it does</h4><ul>
+        <li>Loads fine-tuned LFM2.5-VL from checkpoint directory</li>
+        <li>Polls SimSat position every 30 s in an infinite loop</li>
+        <li>Checks geodesic distance to each of 6 HAB zones (100 km radius)</li>
+        <li>On new pass: fetches bands → computes indices → runs VLM inference</li>
+        <li>Deduplicates by location + hour to avoid repeat alerts</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Inference pipeline per pass</h4><ul>
+        <li>SimSatClient.fetch_current_bands() → (H,W,5) array</li>
+        <li>spectral.ndci() + fai() + ndwi() → indices + water mask</li>
+        <li>ndci_to_colormap() → 256×256 JET PNG in memory</li>
+        <li>processor.apply_chat_template() → tokenised input</li>
+        <li>model.generate(max_new_tokens=350, do_sample=False)</li>
+        <li>Decode → structured assessment text</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Run modes</h4><ul>
+        <li><code>--simsat-live</code> — continuous orbit monitoring</li>
+        <li><code>--demo</code> — synthetic bloom demo (no SimSat needed)</li>
+      </ul></div>`
+  },
+  alerts:{
+    icon:'🚨', name:'Bloom Alert Stream', sub:'outputs/alerts.jsonl',
+    html:`
+      <div class="ds"><h4>Format (one JSON per line)</h4><ul>
+        <li><code>timestamp</code> — ISO datetime of detection</li>
+        <li><code>location</code> — HAB zone name (e.g. lake_erie)</li>
+        <li><code>severity</code> — CLEAR / LOW / MEDIUM / HIGH / CRITICAL</li>
+        <li><code>ndci_mean</code> — mean NDCI over water pixels</li>
+        <li><code>bloom_pct</code> — % of water pixels with bloom</li>
+        <li><code>assessment</code> — full VLM-generated text assessment</li>
+        <li><code>action_needed</code> — boolean (true for MEDIUM+)</li>
+      </ul></div>
+      <div class="div"></div>
+      <div class="ds"><h4>Severity colour coding</h4>
+        <span class="sev-pill sev-clear">CLEAR</span>
+        <span class="sev-pill sev-low">LOW</span>
+        <span class="sev-pill sev-med">MEDIUM</span>
+        <span class="sev-pill sev-high">HIGH</span>
+        <span class="sev-pill sev-crit">CRITICAL</span>
+      </div>
+      <div class="div"></div>
+      <div class="ds"><h4>Target latency</h4><ul>
+        <li>Sub-90-minute alert window from satellite overpass</li>
+        <li>On-board edge inference — no cloud round-trip required</li>
+      </ul></div>`
+  }
+};
+
+// ─── PIPELINE NODE SELECTION ──────────────────────────────────
+let selected = null;
+function selectNode(id){
+  if(selected) document.getElementById('n-'+selected)?.classList.remove('sel');
+  selected = id;
+  document.getElementById('n-'+id)?.classList.add('sel');
+  const d = nodes[id];
+  if(!d) return;
+  document.getElementById('dp-icon').textContent = d.icon;
+  document.getElementById('dp-title').textContent = d.name;
+  document.getElementById('dp-sub').textContent = d.sub;
+  const body = document.getElementById('dp-body');
+  body.innerHTML = '<div class="ani">'+d.html+'</div>';
+}
+
+// ─── MODULE MODAL ─────────────────────────────────────────────
+const modals = {
+  config:{
+    icon:'⚙️', title:'config.py — Configuration Singleton',
+    html:`<div class="ds"><h4>Purpose</h4><ul>
+      <li>Single source of truth for all configuration — loads .env via python-dotenv</li>
+      <li>Provides a global <code>cfg</code> singleton imported by every other module</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Key properties</h4>
+      <div class="kv"><span class="k">ROOT / DATA_DIR</span><span class="v">Absolute paths computed from __file__</span></div>
+      <div class="kv"><span class="k">TRAIN_JSONL/EVAL/HOLDOUT</span><span class="v"><code>data/{train,eval,holdout}.jsonl</code></span></div>
+      <div class="kv"><span class="k">ANTHROPIC_API_KEY</span><span class="v">from .env (required)</span></div>
+      <div class="kv"><span class="k">CLAUDE_MODEL</span><span class="v"><code>claude-sonnet-4-6</code></span></div>
+      <div class="kv"><span class="k">SIMSAT_API_URL</span><span class="v"><code>http://172.20.0.2:8000</code></span></div>
+      <div class="kv"><span class="k">BASE_MODEL</span><span class="v"><code>liquid-ai/LFM2.5-VL-450M</code></span></div>
+      <div class="kv"><span class="k">HAB_LOCATIONS</span><span class="v">list of 6 dicts {name, lat, lon, radius_km}</span></div>
+      <div class="kv"><span class="k">NDCI_THRESHOLDS</span><span class="v">dict: CRITICAL=0.25, HIGH=0.18, MEDIUM=0.10…</span></div>
+      <div class="kv"><span class="k">SYSTEM_PROMPT</span><span class="v">"You are AlgaeGuard, autonomous satellite AI…"</span></div>
+    </div>`
+  },
+  simsat_client:{
+    icon:'🛰️', title:'simsat_client.py — SimSat REST Client',
+    html:`<div class="ds"><h4>Class: SimSatClient</h4><ul>
+      <li>Thread-safe HTTP client wrapping DPhi-Space SimSat API</li>
+      <li>Exponential backoff retries (3×) for 429 / 5xx status codes</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Constants</h4>
+      <div class="kv"><span class="k">SPECTRAL_BANDS</span><span class="v">["red","rededge","nir","green","blue"]</span></div>
+      <div class="kv"><span class="k">BAND_WAVELENGTHS</span><span class="v">{B02:490, B03:560, B04:665, B05:705, B08:842}</span></div>
+    </div>
+    <div class="div"></div>
+    <div class="ds"><h4>Key methods</h4><ul>
+      <li><b>is_healthy()</b> → bool — fast health check with retries</li>
+      <li><b>wait_until_healthy()</b> → bool — block until API responsive</li>
+      <li><b>get_position()</b> → dict — current satellite lat/lon/timestamp</li>
+      <li><b>fetch_bands(lat, lon, timestamp)</b> → {bands:(H,W,5), cloud_pct, …} | None</li>
+      <li><b>fetch_current_bands()</b> → dict — at current simulated position</li>
+      <li><b>weekly_timestamps(start, years)</b> → Iterator[str] — ISO timestamps</li>
+      <li><b>iter_location_samples(lat, lon, …)</b> → Iterator[dict] — cloud-free samples</li>
+    </ul></div>`
+  },
+  spectral:{
+    icon:'🔬', title:'spectral.py — Remote Sensing Indices',
+    html:`<div class="ds"><h4>Spectral indices (NumPy only, no external deps)</h4><ul>
+      <li><b>ndci(B05, B04)</b> — Mishra &amp; Mishra 2012, range [−1,1], bloom &gt; 0.10</li>
+      <li><b>fai(B04, B08, B05)</b> — Hu 2009, Floating Algae Index, robust to sunglint</li>
+      <li><b>ndwi(B03, B08)</b> — McFeeters 1996, water pixels &gt; 0.1</li>
+      <li><b>cyano_index(B04, B05, B06)</b> — Wynne 2008, cyanobacteria dominant &gt; 1.1</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Classification & visualisation</h4><ul>
+      <li><b>classify_bloom(ndci_map, fai_map, water_mask)</b> → severity dict</li>
+      <li><b>eutrophication_index()</b> → 0–1 scale blending NDCI (60%) + FAI (40%)</li>
+      <li><b>ndci_to_colormap(ndci_map, size=256)</b> → (H,W,3) BGR uint8 JET colourmap</li>
+      <li><b>overlay_bloom_contours(rgb, ndci_map, threshold=0.10)</b> → annotated RGB</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Severity colour map (BGR for OpenCV)</h4><ul>
+      <li>CLEAR → blue (180,120,0) · LOW → teal (100,200,50)</li>
+      <li>MEDIUM → yellow (0,200,200) · HIGH → orange (0,140,255) · CRITICAL → red (0,0,230)</li>
+    </ul></div>`
+  },
+  augmentation:{
+    icon:'🧬', title:'augmentation.py — Synthetic Data Generator',
+    html:`<div class="ds"><h4>SyntheticBloomGenerator</h4><ul>
+      <li>Creates realistic NDCI maps using Perlin-noise water backgrounds</li>
+      <li>Adds elliptical bloom patches with cosine-falloff intensity gradients</li>
+      <li>Arbitrary orientation via (X,Y)→ogrid rotation matrices</li>
+      <li><b>generate(severity, seed)</b> → (ndci_map, colormap_bgr, stats) — deterministic</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Severity parameters</h4>
+      <div class="kv"><span class="k">CLEAR</span><span class="v">NDCI ∈(−0.15, 0.04), 0 patches</span></div>
+      <div class="kv"><span class="k">LOW</span><span class="v">NDCI ∈(0.05, 0.12), 1–2 patches</span></div>
+      <div class="kv"><span class="k">MEDIUM</span><span class="v">NDCI ∈(0.10, 0.20), 2–4 patches</span></div>
+      <div class="kv"><span class="k">HIGH</span><span class="v">NDCI ∈(0.18, 0.30), 3–6 patches</span></div>
+      <div class="kv"><span class="k">CRITICAL</span><span class="v">NDCI ∈(0.25, 0.48), 5–10 patches</span></div>
+    </div>
+    <div class="div"></div>
+    <div class="ds"><h4>SpectralAugmenter (physics-respecting)</h4><ul>
+      <li><b>intensity_scale(ndci, factor)</b> — bloom density 0.6×–1.8×</li>
+      <li><b>bloom_drift(ndci, dx, dy)</b> — wind-driven ±30 px translation</li>
+      <li><b>partial_cloud_mask(ndci, coverage)</b> — Gaussian ellipse clouds 5–18%</li>
+      <li><b>temporal_growth(ndci, factor)</b> — dilation + 1.1–1.5× intensification</li>
+      <li><b>random_augment(ndci, seed)</b> — picks 1–2 random ops</li>
+    </ul></div>`
+  },
+  dataset_builder:{
+    icon:'📦', title:'dataset_builder.py — JSONL Assembly',
+    html:`<div class="ds"><h4>Key functions</h4><ul>
+      <li><b>image_to_base64(path)</b> → str — reads PNG file → base64 string</li>
+      <li><b>ndarray_to_base64(img_bgr)</b> → str — encodes BGR array as PNG → base64</li>
+      <li><b>build_chat_record(image_b64, …)</b> → dict — builds full chat record</li>
+      <li><b>stratified_split(records, 0.8, 0.1, real_only_eval=True)</b> → 3 lists</li>
+      <li><b>write_jsonl(records, path)</b> / <b>read_jsonl(path)</b> — I/O helpers</li>
+      <li><b>print_split_stats(train, eval, holdout)</b> — Counter-based distribution table</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Stratification logic</h4><ul>
+      <li>Separate real (simsat_real) vs synthetic records</li>
+      <li>Per severity class: split real into train/eval/holdout proportions</li>
+      <li>All synthetic records → train only (diversity without contaminating eval)</li>
+      <li>Final train set is shuffled (seed=42)</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Data sources</h4>
+      <span class="chip chip-b">simsat_real</span>
+      <span class="chip chip-p">synthetic_claude</span>
+      <span class="chip chip-y">synthetic_template</span>
+      <span class="chip chip-c">augmented</span>
+    </div>`
+  },
+  validator:{
+    icon:'✅', title:'validator.py — Dataset QA',
+    html:`<div class="ds"><h4>DatasetValidator checks (7 total)</h4><ul>
+      <li><b>_check_format</b> — role order (sys/user/asst), content types, response len ≥ 50</li>
+      <li><b>_check_schema</b> — metadata keys, valid severity + source enum values</li>
+      <li><b>_check_balance</b> — warn if most/least class ratio &gt; 4×</li>
+      <li><b>_check_content</b> — severity keywords must appear in assistant response</li>
+      <li><b>_check_images</b> — decodable, correct dims, not blank (std_dev &gt; 1.0)</li>
+      <li><b>_check_tokens</b> — within MAX_TOKENS=2000 (4 chars ≈ 1 token, 256 per image)</li>
+      <li><b>_check_duplicates</b> — MD5(base64_url) uniqueness check</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>ValidationResult</h4><ul>
+      <li>errors: list[str] — blocking (exit code 1, prevents fine-tuning)</li>
+      <li>warnings: list[str] — non-blocking (unless --strict flag)</li>
+      <li>stats: dict — totals, source distribution per file</li>
+    </ul></div>`
+  },
+  detect_bloom:{
+    icon:'🌍', title:'detect_bloom.py — Live Inference Engine',
+    html:`<div class="ds"><h4>load_model(model_path)</h4><ul>
+      <li>Loads fine-tuned LFM2.5-VL via transformers AutoProcessor + AutoModelForCausalLM</li>
+      <li>Auto-detects CUDA/CPU device</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>run_inference(processor, model, cmap_bgr, …)</h4><ul>
+      <li>Convert BGR→RGB → PIL Image</li>
+      <li>Build user prompt with location/date/NDCI context</li>
+      <li>processor.apply_chat_template() with system prompt</li>
+      <li>model.generate(max_new_tokens=350, do_sample=False)</li>
+      <li>Decode → assessment string</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>OrbitMonitor class</h4><ul>
+      <li><b>_is_over_hab_zone(lat, lon)</b> — geodesic approx: √(Δlat×111)²+(Δlon×111×0.8)²</li>
+      <li><b>_process_pass(location, lat, lon, timestamp)</b> — fetch → process → infer → log</li>
+      <li><b>run()</b> — infinite poll loop, 30 s interval, dedup by loc+hour key</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Run modes</h4><ul>
+      <li><code>--simsat-live</code> continuous orbit monitoring</li>
+      <li><code>--demo</code> synthetic bloom demo (no SimSat)</li>
+      <li><code>--poll-interval N</code> seconds (default 30)</li>
+    </ul></div>`
+  },
+  orbit_trigger:{
+    icon:'🔭', title:'orbit_trigger.py — CLI Wrapper',
+    html:`<div class="ds"><h4>Purpose</h4><ul>
+      <li>Thin CLI entry point that wires together model loading and orbit monitoring</li>
+      <li>Designed for use as a scheduled/cron-triggered process</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Flow</h4><ul>
+      <li>1. load_model(--model PATH) → (processor, model)</li>
+      <li>2. OrbitMonitor(simsat_client, processor, model)</li>
+      <li>3. monitor.run() — enters continuous monitoring loop</li>
+      <li>4. Ctrl+C gracefully stops the loop</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>CLI flags (same as detect_bloom.py)</h4><ul>
+      <li><code>--model PATH</code> checkpoint directory</li>
+      <li><code>--simsat-live</code> poll live SimSat</li>
+      <li><code>--demo</code> synthetic demo mode</li>
+      <li><code>--alert-output PATH</code> JSONL log (default: outputs/alerts.jsonl)</li>
+    </ul></div>`
+  },
+  s00:{
+    icon:'🎯', title:'00_run_pipeline.py — Master Orchestrator',
+    html:`<div class="ds"><h4>What it does</h4><ul>
+      <li>Runs all 6 pipeline steps sequentially as subprocesses</li>
+      <li>Logs elapsed time per step</li>
+      <li>Steps 1 &amp; 2 are allow_fail=True (SimSat optional)</li>
+      <li>Steps 3–5 are required; Step 6 is skipped with --skip-finetune</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>CLI flags</h4><ul>
+      <li><code>--synthetic-only</code> skip Step 1 (no SimSat needed)</li>
+      <li><code>--n-samples N</code> limit samples per class (quick test)</li>
+      <li><code>--skip-finetune</code> stop after JSONL build</li>
+      <li><code>--skip-validation</code> skip Step 5 (not recommended)</li>
+    </ul></div>
+    <div class="div"></div>
+    <div class="ds"><h4>Quick start</h4><ul>
+      <li><code>python scripts/00_run_pipeline.py --synthetic-only --n-samples 50</code></li>
+      <li>Runs end-to-end with no SimSat API required</li>
+    </ul></div>`
+  }
+};
+
+function openModal(id){
+  const d = modals[id];
+  if(!d) return;
+  document.getElementById('modal-title').innerHTML = d.icon+' '+d.title;
+  document.getElementById('modal-body').innerHTML = '<div class="ani">'+d.html+'</div>';
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+}
+document.getElementById('modal').addEventListener('click', e=>{
+  if(e.target===e.currentTarget) closeModal();
+});
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+// init active tab btn text
+document.querySelector('.tbtn.active').textContent = '🔄 Pipeline';
+</script>
+</body>
+</html>

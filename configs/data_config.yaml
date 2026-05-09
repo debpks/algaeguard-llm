@@ -1,0 +1,77 @@
+# AlgaeGuard Data Configuration
+# SimSat API settings and HAB monitoring locations
+
+simsat:
+  api_url: "http://localhost:9005"  # override with SIMSAT_API_URL env var
+  size_km: 10.0
+  cloud_threshold_pct: 20.0
+  window_seconds: 864000            # 10-day search window
+  spectral_bands: "B04,B05,B08,B03,B02"
+
+extraction:
+  years: 2
+  start_date: "2022-01-01"
+  image_size_px: 256
+
+hab_locations:
+  - name: lake_erie
+    lat: 41.66
+    lon: -83.55
+    radius_km: 100
+    known_events: ["2014-08", "2019-07"]
+    country: US
+    population_at_risk: 500000
+
+  - name: lake_taihu
+    lat: 31.20
+    lon: 120.00
+    radius_km: 80
+    known_events: ["annual"]
+    country: CN
+    population_at_risk: 2000000
+
+  - name: chesapeake_bay
+    lat: 38.50
+    lon: -76.40
+    radius_km: 120
+    known_events: ["2019-07", "2020-08"]
+    country: US
+    population_at_risk: 18000000
+
+  - name: okeechobee
+    lat: 26.90
+    lon: -80.80
+    radius_km: 60
+    known_events: ["2018-07", "2016-08"]
+    country: US
+    population_at_risk: 300000
+
+  - name: curonian
+    lat: 55.40
+    lon: 21.10
+    radius_km: 50
+    known_events: ["annual-summer"]
+    country: LT
+    population_at_risk: 150000
+
+  - name: murray_darling
+    lat: -34.10
+    lon: 141.90
+    radius_km: 90
+    known_events: ["2016-11", "2019-01"]
+    country: AU
+    population_at_risk: 500000
+
+ndci_thresholds:
+  clear:    0.05
+  low:      0.10
+  medium:   0.18
+  high:     0.25
+  critical: 0.35
+
+bloom_pct_thresholds:
+  clear:    1.0
+  low:      5.0
+  medium:   15.0
+  high:     30.0
+  critical: 50.0

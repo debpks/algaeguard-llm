@@ -1,0 +1,42 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  AlgaeGuard × Leap Fine-Tune — Supervised Fine-Tuning Config
+#  Model: liquid-ai/LFM2.5-VL-450M (Vision-Language, edge-deployable)
+#
+#  Reference: github.com/Liquid4All/leap-finetune
+#  Run with:  leap-finetune configs/algaeguard_sft.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+
+project_name: "algaeguard_hab_detection"
+model_name: "LFM2.5-VL-450M"
+training_type: "vlm_sft"
+
+# ── Dataset ────────────────────────────────────────────────────────────────
+dataset:
+  path: "data/train_v2.jsonl"
+  type: "vlm_sft"
+  test_size: 0.05   # ~10 samples reserved for in-run eval; holdout_v2.jsonl used for final eval
+
+# ── Training configuration ─────────────────────────────────────────────────
+training_config:
+  num_train_epochs: 15
+  per_device_train_batch_size: 1
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8   # Effective batch size: 8
+  learning_rate: 2.0e-5
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.05
+  gradient_checkpointing: true
+  logging_steps: 10
+  logging_first_step: true
+  save_strategy: "epoch"
+  eval_strategy: "epoch"
+  report_to: "wandb"
+
+# ── LoRA — use VLM-specific LoRA targeting LFM vision + language modules ──
+peft_config:
+  extends: DEFAULT_VLM_LORA
+  r: 16
+  lora_alpha: 32
+
+# ── Output ─────────────────────────────────────────────────────────────────
+output_dir: "outputs/algaeguard_sft"

@@ -1,0 +1,47 @@
+.env
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+dist/
+build/
+*.egg-info/
+.venv/
+.uv/
+
+# Data (regenerate with pipeline)
+data/raw/
+data/processed/
+data/augmented/
+data/images/
+data/*.jsonl
+data/*.csv
+data/*.json
+
+# Model outputs (large)
+outputs/
+eval_results/
+wandb/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dev / internal files — not for public repo
+Screenshot.jpg
+*.docx
+.claude/
+CLAUDE.md
+algaeguard_data_finetune_plan.html
+algaeguard_simsat_guide.html
+algaeguard_simsat_guide_1.html
+hab_historical_events_table.html
+{scripts,configs,src
+hf_dataset/
+

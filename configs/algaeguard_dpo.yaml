@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────────────────────
+#  AlgaeGuard — DPO (Direct Preference Optimization) Config
+#  Runs AFTER SFT to improve alert quality and specificity.
+#
+#  DPO pairs format (data/dpo_pairs.jsonl):
+#    chosen   = Claude-annotated expert response
+#    rejected = base model response on same image (lower quality)
+#
+#  Generate pairs with: python scripts/generate_dpo_pairs.py
+#  Run with:            leap-finetune train --config configs/algaeguard_dpo.yaml
+# ─────────────────────────────────────────────────────────────────────────────
+
+project_name: "algaeguard_hab_dpo"
+model_name: "outputs/algaeguard_sft/checkpoint-best"   # Start from SFT checkpoint
+training_type: "dpo"
+
+dataset:
+  path: "data/dpo_pairs.jsonl"
+  type: "chat_dpo"
+  test_size: 0.1
+
+training_config:
+  extends: "DEFAULT_DPO"
+
+  num_train_epochs: 2
+  per_device_train_batch_size: 1
+  gradient_accumulation_steps: 8
+  learning_rate: 5.0e-7
+  lr_scheduler_type: "cosine"
+  warmup_ratio: 0.1
+
+  # DPO-specific
+  beta: 0.1              # KL divergence penalty (0.1 = moderate)
+  loss_type: "sigmoid"   # Standard DPO loss
+
+  bf16: true
+  use_liger_kernel: true
+  gradient_checkpointing: true
+
+  use_peft: true
+  peft_config:
+    method: "lora"
+    r: 8
+    lora_alpha: 16
+    lora_dropout: 0.05
+    target_modules: ["q_proj", "v_proj"]
+
+  evaluation_strategy: "epoch"
+  save_strategy: "best"
+  logging_steps: 5
+  report_to: "wandb"
+
+output_dir: "outputs/algaeguard_dpo"
+run_name: "algaeguard-lfm25-vl-dpo-v1"

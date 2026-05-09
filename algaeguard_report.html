@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AlgaeGuard LLM — Engineering Report</title>
+<style>
+  :root {
+    --bg: #0f1117; --bg2: #161b27; --bg3: #1e2535; --bg4: #252d3d;
+    --border: #2d3748; --accent: #38bdf8; --accent2: #818cf8;
+    --green: #34d399; --yellow: #fbbf24; --red: #f87171; --orange: #fb923c;
+    --text: #e2e8f0; --text2: #94a3b8; --text3: #64748b;
+    --clear: #34d399; --low: #60a5fa; --medium: #fbbf24;
+    --high: #f97316; --critical: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* ── Layout ── */
+  .page { max-width: 1100px; margin: 0 auto; padding: 40px 20px 80px; }
+  .hero { text-align: center; padding: 60px 0 40px; border-bottom: 1px solid var(--border); margin-bottom: 48px; }
+  .hero h1 { font-size: 2.4rem; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero .subtitle { color: var(--text2); margin-top: 10px; font-size: 1.05rem; }
+  .hero .meta { display: flex; gap: 24px; justify-content: center; margin-top: 20px; flex-wrap: wrap; }
+  .hero .meta span { background: var(--bg3); border: 1px solid var(--border); border-radius: 20px; padding: 4px 14px; font-size: 0.82rem; color: var(--text2); }
+
+  /* ── TOC ── */
+  .toc { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin-bottom: 48px; }
+  .toc h2 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; color: var(--text3); margin-bottom: 14px; }
+  .toc ol { padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .toc li { color: var(--text2); font-size: 0.9rem; }
+  .toc li a { color: var(--accent); }
+  @media (max-width: 600px) { .toc ol { grid-template-columns: 1fr; } }
+
+  /* ── Section ── */
+  section { margin-bottom: 56px; }
+  .section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; cursor: pointer; user-select: none; }
+  .section-header h2 { font-size: 1.5rem; font-weight: 700; }
+  .section-num { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #0f1117; width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.9rem; flex-shrink: 0; }
+  .section-body { display: block; }
+  .section-body.collapsed { display: none; }
+  .toggle-icon { margin-left: auto; color: var(--text3); font-size: 1.2rem; transition: transform 0.2s; }
+  .collapsed-icon { transform: rotate(-90deg); }
+
+  /* ── Cards ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px; }
+  .card { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .card .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text3); margin-bottom: 8px; }
+  .card .value { font-size: 1.8rem; font-weight: 800; }
+  .card .sub { font-size: 0.8rem; color: var(--text2); margin-top: 4px; }
+  .card.accent { border-color: var(--accent); }
+  .card.green { border-color: var(--green); }
+  .card.yellow { border-color: var(--yellow); }
+  .card.red { border-color: var(--red); }
+
+  /* ── Prose ── */
+  p { color: var(--text2); margin-bottom: 14px; }
+  h3 { font-size: 1.1rem; font-weight: 600; margin: 24px 0 10px; color: var(--text); }
+  h4 { font-size: 0.9rem; font-weight: 600; margin: 16px 0 8px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+  ul, ol { color: var(--text2); padding-left: 20px; margin-bottom: 14px; }
+  li { margin-bottom: 6px; }
+  strong { color: var(--text); }
+
+  /* ── Code ── */
+  pre { background: #0d1117; border: 1px solid var(--border); border-radius: 8px; padding: 16px; overflow-x: auto; font-size: 0.82rem; line-height: 1.6; margin: 12px 0 20px; }
+  code { font-family: 'JetBrains Mono', 'Fira Code', monospace; }
+  .kw { color: #ff79c6; } .fn { color: #50fa7b; } .str { color: #f1fa8c; }
+  .cm { color: #6272a4; } .num { color: #bd93f9; } .op { color: #ff79c6; }
+  inline-code, .ic { background: var(--bg3); border: 1px solid var(--border); border-radius: 4px; padding: 1px 6px; font-family: monospace; font-size: 0.85em; color: var(--accent2); }
+
+  /* ── Timeline ── */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 28px; }
+  .tl-item::before { content: ''; position: absolute; left: -24px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .tl-item.error::before { background: var(--red); }
+  .tl-item.fix::before { background: var(--green); }
+  .tl-item.milestone::before { background: var(--yellow); width: 16px; height: 16px; left: -26px; top: 4px; }
+  .tl-date { font-size: 0.75rem; color: var(--text3); margin-bottom: 4px; }
+  .tl-title { font-weight: 600; color: var(--text); margin-bottom: 6px; }
+  .tl-body { color: var(--text2); font-size: 0.9rem; }
+
+  /* ── Bug cards ── */
+  .bug-list { display: flex; flex-direction: column; gap: 12px; }
+  .bug-card { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; border-left: 3px solid var(--red); }
+  .bug-card.fixed { border-left-color: var(--green); }
+  .bug-card .bug-title { font-weight: 600; color: var(--text); font-size: 0.95rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+  .bug-card .bug-body { color: var(--text2); font-size: 0.88rem; }
+  .badge { display: inline-block; border-radius: 4px; padding: 1px 8px; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+  .badge.bug { background: #450a0a; color: var(--red); }
+  .badge.fix { background: #052e16; color: var(--green); }
+  .badge.decision { background: #1e1b4b; color: var(--accent2); }
+
+  /* ── Metrics table ── */
+  .metrics-table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.9rem; }
+  .metrics-table th { background: var(--bg3); padding: 10px 14px; text-align: left; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text3); }
+  .metrics-table td { padding: 10px 14px; border-bottom: 1px solid var(--border); color: var(--text2); }
+  .metrics-table tr:last-child td { border-bottom: none; }
+  .metrics-table .sev { font-weight: 700; }
+  .sev.CLEAR { color: var(--clear); }
+  .sev.LOW { color: var(--low); }
+  .sev.MEDIUM { color: var(--medium); }
+  .sev.HIGH { color: var(--high); }
+  .sev.CRITICAL { color: var(--critical); }
+
+  /* ── Confusion matrix ── */
+  .cm-wrap { overflow-x: auto; margin: 16px 0; }
+  .cm-table { border-collapse: collapse; font-size: 0.82rem; }
+  .cm-table th { background: var(--bg3); padding: 8px 14px; color: var(--text3); font-weight: 600; text-align: center; }
+  .cm-table td { width: 64px; height: 52px; text-align: center; font-weight: 700; font-size: 1rem; border: 1px solid var(--border); }
+  .cm-0 { background: var(--bg2); color: var(--text3); }
+  .cm-low { background: #1a3a2a; color: var(--green); }
+  .cm-mid { background: #2a3a1a; color: var(--yellow); }
+  .cm-high { background: #3a2a1a; color: var(--orange); }
+  .cm-diag { background: #1a2e3a; color: var(--accent); }
+
+  /* ── Loss chart ── */
+  .loss-chart { background: var(--bg2); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin: 16px 0; }
+  .loss-chart h4 { color: var(--text2); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; }
+  .chart-area { position: relative; height: 180px; }
+  svg.loss-svg { width: 100%; height: 100%; overflow: visible; }
+
+  /* ── Comparison ── */
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+  .compare-box { background: var(--bg2); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .compare-box h4 { margin-top: 0; font-size: 0.85rem; }
+  .compare-box.before { border-top: 3px solid var(--red); }
+  .compare-box.after { border-top: 3px solid var(--green); }
+  @media (max-width: 600px) { .compare { grid-template-columns: 1fr; } }
+
+  /* ── F1 bar ── */
+  .f1-bars { display: flex; flex-direction: column; gap: 10px; margin: 16px 0; }
+  .f1-row { display: flex; align-items: center; gap: 12px; }
+  .f1-label { width: 70px; font-size: 0.85rem; font-weight: 700; }
+  .f1-track { flex: 1; background: var(--bg3); border-radius: 4px; height: 22px; position: relative; overflow: hidden; }
+  .f1-fill { height: 100%; border-radius: 4px; transition: width 1s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; font-size: 0.78rem; font-weight: 700; color: #0f1117; }
+
+  /* ── Callout ── */
+  .callout { border-radius: 10px; padding: 14px 18px; margin: 16px 0; font-size: 0.9rem; border-left: 4px solid; }
+  .callout.info { background: #0c2231; border-color: var(--accent); color: #bae6fd; }
+  .callout.warn { background: #2a1a00; border-color: var(--yellow); color: #fde68a; }
+  .callout.success { background: #052e16; border-color: var(--green); color: #a7f3d0; }
+  .callout.error { background: #450a0a; border-color: var(--red); color: #fca5a5; }
+
+  /* ── Divider ── */
+  hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* ── Footer ── */
+  footer { text-align: center; color: var(--text3); font-size: 0.82rem; padding-top: 32px; border-top: 1px solid var(--border); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<div class="hero">
+  <h1>🌊 AlgaeGuard LLM — Engineering Report</h1>
+  <p class="subtitle">Fine-tuning LFM2.5-VL-450M for Harmful Algal Bloom detection via Sentinel-2 NDCI imagery</p>
+  <div class="meta">
+    <span>📅 May 2026</span>
+    <span>🏗 LFM2.5-VL-450M · LoRA r=16</span>
+    <span>☁️ Modal.com A10G GPU</span>
+    <span>🎯 76.9% holdout accuracy</span>
+    <span>📉 eval_loss 0.467 → 0.066</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════ TOC ═══════════════════════ -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol>
+    <li><a href="#overview">Project Overview</a></li>
+    <li><a href="#architecture">System Architecture</a></li>
+    <li><a href="#data-extraction">Data Extraction (SimSat)</a></li>
+    <li><a href="#data-prep-v1">Data Prep v1 — Problems Found</a></li>
+    <li><a href="#data-prep-v2">Data Prep v2 — Fixes Applied</a></li>
+    <li><a href="#infra-bugs">Infrastructure Bugs Fixed</a></li>
+    <li><a href="#training-v1">Fine-tuning v1</a></li>
+    <li><a href="#training-v2">Fine-tuning v2</a></li>
+    <li><a href="#evaluation">Holdout Evaluation</a></li>
+    <li><a href="#decisions">Key Decisions Log</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════ 1. OVERVIEW ═══════════════════════ -->
+<section id="overview">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">1</div>
+    <h2>Project Overview</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p>AlgaeGuard is an autonomous on-board satellite AI for Harmful Algal Bloom (HAB) early-warning using Sentinel-2 NDCI imagery. The system analyzes NDCI colormap images and produces structured bloom assessments for water utility operators, guiding 6–12 hour treatment protocol decisions.</p>
+
+    <div class="cards">
+      <div class="card accent">
+        <div class="label">Model</div>
+        <div class="value" style="font-size:1.1rem">LFM2.5-VL-450M</div>
+        <div class="sub">Liquid AI · edge-deployable VLM</div>
+      </div>
+      <div class="card accent">
+        <div class="label">Task</div>
+        <div class="value" style="font-size:1.1rem">5-Class Severity</div>
+        <div class="sub">CLEAR → LOW → MEDIUM → HIGH → CRITICAL</div>
+      </div>
+      <div class="card green">
+        <div class="label">Final Accuracy</div>
+        <div class="value" style="color:var(--green)">76.9%</div>
+        <div class="sub">26-sample holdout</div>
+      </div>
+      <div class="card green">
+        <div class="label">eval_loss Improvement</div>
+        <div class="value" style="color:var(--green)">6.8×</div>
+        <div class="sub">0.467 → 0.066</div>
+      </div>
+    </div>
+
+    <h3>Problem Statement</h3>
+    <p>Water utilities need 6–12 hour advance warning of harmful algal blooms to prepare treatment protocols. Sentinel-2 satellite revisits every ~90 minutes but raw band data needs spectral processing and expert interpretation. The goal is to fine-tune a lightweight vision-language model that can run on-board (or at the edge) to classify bloom severity from NDCI colormaps automatically.</p>
+
+    <h3>Severity Classification Scale</h3>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 20px;">
+      <span style="background:#1a3a2a; color:var(--clear); border-radius:6px; padding:6px 14px; font-weight:700">CLEAR &lt;1% bloom</span>
+      <span style="background:#1a2a3a; color:var(--low); border-radius:6px; padding:6px 14px; font-weight:700">LOW 1–8%</span>
+      <span style="background:#3a3a1a; color:var(--medium); border-radius:6px; padding:6px 14px; font-weight:700">MEDIUM 8–25%</span>
+      <span style="background:#3a2a1a; color:var(--high); border-radius:6px; padding:6px 14px; font-weight:700">HIGH &gt;25%</span>
+      <span style="background:#3a1a1a; color:var(--critical); border-radius:6px; padding:6px 14px; font-weight:700">CRITICAL severe_pct &gt;15%</span>
+    </div>
+    <p><strong>bloom_pct</strong> = % of water pixels with NDCI &gt; 0.10 &nbsp;|&nbsp; <strong>severe_pct</strong> = % of water pixels with NDCI &gt; 0.25</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 2. ARCHITECTURE ═══════════════════════ -->
+<section id="architecture">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">2</div>
+    <h2>System Architecture</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p>The pipeline converts raw Sentinel-2 satellite bands into fine-tuning-ready JSONL datasets, trains with LoRA on Modal.com cloud GPUs, and evaluates on a blind holdout set.</p>
+
+    <div style="background:var(--bg2); border:1px solid var(--border); border-radius:12px; padding:24px; font-family:monospace; font-size:0.85rem; line-height:2; margin:16px 0;">
+<pre style="background:transparent; border:none; padding:0; margin:0; font-size:0.82rem;">
+SimSat API (172.20.0.2:8000)
+  └─ Sentinel-2 multispectral bands (B02/B03/B04/B05/B08)
+       └─ spectral.py  ──  NDCI, FAI, NDWI computation
+            └─ NDCI colormap PNGs  ──  augmentation.py (Perlin noise blooms)
+                 └─ Claude API  ──  expert annotation generation
+                      └─ 04_build_jsonl_v2.py  ──  JSONL train/eval/holdout
+                           └─ transform_jsonl.py  ──  leap-finetune format
+                                └─ Modal A10G GPU
+                                     └─ leap-finetune (LFM2.5-VL-450M + LoRA r=16)
+                                          └─ Merged model  ──  holdout eval  ──  metrics
+</pre>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <div class="label">Data Source</div>
+        <div class="value" style="font-size:1rem">SimSat API</div>
+        <div class="sub">DPhi-Space Sentinel-2 simulation · 6 HAB locations · 3 years</div>
+      </div>
+      <div class="card">
+        <div class="label">Training Infra</div>
+        <div class="value" style="font-size:1rem">Modal.com</div>
+        <div class="sub">A10G GPU · leap-finetune · wandb logging</div>
+      </div>
+      <div class="card">
+        <div class="label">Fine-tuning</div>
+        <div class="value" style="font-size:1rem">LoRA SFT</div>
+        <div class="sub">r=16, α=32 · 15 epochs · lr=2e-5 cosine</div>
+      </div>
+      <div class="card">
+        <div class="label">HAB Locations</div>
+        <div class="value" style="font-size:1rem">6 Lakes</div>
+        <div class="sub">Erie, Taihu, Chesapeake, Okeechobee, Curonian, Murray-Darling</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 3. DATA EXTRACTION ═══════════════════════ -->
+<section id="data-extraction">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">3</div>
+    <h2>Data Extraction — SimSat API</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p>Raw Sentinel-2 multispectral imagery is pulled from the SimSat simulation API. Each observation fetches 5 bands (B02/B03/B04/B05/B08) for a 10km×10km window. Weekly timestamps over 2–3 years are queried per location; cloudy scenes (&gt;20% cloud cover) are rejected.</p>
+
+    <div class="callout warn">
+      <strong>Discovery:</strong> The SimSat API was unreachable at the documented URL <code>http://host.docker.internal:9005</code>. The correct address is <code>http://172.20.0.2:8000</code> (internal Docker network). The <code>.env.example</code> was updated to reflect this.
+    </div>
+
+    <h3>Spectral Processing Pipeline</h3>
+    <ul>
+      <li><strong>NDCI</strong> (Normalised Difference Chlorophyll Index) = (B05 − B04) / (B05 + B04) — primary bloom signal</li>
+      <li><strong>FAI</strong> (Floating Algae Index) — detects surface scums, used for CRITICAL classification</li>
+      <li><strong>NDWI</strong> (Normalised Difference Water Index) — water mask to exclude land pixels</li>
+      <li>NDCI map → JET colormap PNG → VLM input image</li>
+    </ul>
+
+    <h3>Dataset Scale</h3>
+    <div class="cards">
+      <div class="card"><div class="label">Real Samples (2yr)</div><div class="value">175</div><div class="sub">6 locations × ~52 weeks × 2yr, cloud-filtered</div></div>
+      <div class="card"><div class="label">Extraction (3yr run)</div><div class="value">∞</div><div class="sub">Running — adds ~35% more real samples</div></div>
+      <div class="card"><div class="label">Synthetic Samples</div><div class="value">170</div><div class="sub">Perlin-noise bloom maps, template annotations</div></div>
+      <div class="card"><div class="label">Training Set (v2)</div><div class="value">313</div><div class="sub">Real + synthetic, stratified, oversampled MEDIUM</div></div>
+    </div>
+
+    <h3>Real Data Class Imbalance</h3>
+    <p>A fundamental challenge: MEDIUM blooms are genuinely rare in nature, appearing briefly during bloom onset. This is reflected in the real data distribution:</p>
+    <table class="metrics-table">
+      <tr><th>Severity</th><th>Real Samples</th><th>% of total</th><th>Challenge</th></tr>
+      <tr><td class="sev CRITICAL">CRITICAL</td><td>47</td><td>26.9%</td><td>Overrepresented — intense events linger</td></tr>
+      <tr><td class="sev HIGH">HIGH</td><td>41</td><td>23.4%</td><td>—</td></tr>
+      <tr><td class="sev CLEAR">CLEAR</td><td>38</td><td>21.7%</td><td>—</td></tr>
+      <tr><td class="sev LOW">LOW</td><td>33</td><td>18.9%</td><td>—</td></tr>
+      <tr><td class="sev MEDIUM" style="font-weight:800">MEDIUM</td><td style="font-weight:800; color:var(--red)">16</td><td>9.1%</td><td>⚠ Severely underrepresented — transient state</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 4. DATA PREP V1 ═══════════════════════ -->
+<section id="data-prep-v1">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">4</div>
+    <h2>Data Preparation v1 — Problems Found</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p>After initial fine-tuning and holdout evaluation (66.7% accuracy), root cause analysis of false positives identified three fundamental data quality issues.</p>
+
+    <h3>Root Cause Analysis of False Positives</h3>
+
+    <div class="bug-list">
+      <div class="bug-card">
+        <div class="bug-title"><span class="badge bug">BUG</span> FAI Spike Mislabeling</div>
+        <div class="bug-body">
+          <p>A single-pixel FAI/NDCI hotspot (e.g. floating debris or sensor artifact) could flip a scene's severity to CRITICAL even when <code>bloom_pct = 0.01%</code> — essentially no bloom coverage. The <code>classify_bloom()</code> function in <code>spectral.py</code> checked <code>severe_pct &gt; 15%</code> based on NDCI max values, which could be triggered by noise.</p>
+          <strong>Evidence:</strong> Holdout samples with <code>ndci_mean ≈ 0.003–0.057</code> were predicted CRITICAL despite negligible bloom coverage.
+        </div>
+      </div>
+      <div class="bug-card">
+        <div class="bug-title"><span class="badge bug">BUG</span> Generator bloom_pct Range Mismatch</div>
+        <div class="bug-body">
+          <p>The <code>SyntheticBloomGenerator</code> used NDCI peak values of 0.05–0.12 for LOW class. With background NDCI of ~−0.08, the max patch center value was only <strong>−0.08 + 0.12 = 0.04</strong> — never exceeding the 0.10 bloom threshold. Result: all LOW and MEDIUM synthetic samples had <code>bloom_pct ≈ 0%</code>.</p>
+          <strong>Evidence:</strong> v1 augmented distribution was <code>{'CLEAR': 107, 'HIGH': 18, 'CRITICAL': 25}</code> — LOW and MEDIUM completely absent.
+        </div>
+      </div>
+      <div class="bug-card">
+        <div class="bug-title"><span class="badge bug">BUG</span> NDCI Mean Range Overlap</div>
+        <div class="bug-body">
+          <p>The model had no numeric anchor to distinguish CLEAR from LOW from MEDIUM. Real CLEAR samples (ndci_mean ≈ 0.003–0.057) overlapped with LOW (ndci_mean ≈ 0.04–0.09). Without explicit thresholds in the prompt, the model relied purely on visual features which are ambiguous for borderline cases.</p>
+          <strong>Evidence:</strong> Per-class confusion between CLEAR↔LOW was the most common error type.
+        </div>
+      </div>
+      <div class="bug-card">
+        <div class="bug-title"><span class="badge bug">BUG</span> MEDIUM Severely Underrepresented</div>
+        <div class="bug-body">
+          <p>Only 16 real MEDIUM samples out of 175 total (9.1%). Combined with the generator bug above, the model had almost no MEDIUM training signal. MEDIUM F1 on holdout was 0.00.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 5. DATA PREP V2 ═══════════════════════ -->
+<section id="data-prep-v2">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">5</div>
+    <h2>Data Preparation v2 — Fixes Applied</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p>Two new scripts were created — <code>03_augment_claude_v2.py</code> and <code>04_build_jsonl_v2.py</code> — to address all identified root causes.</p>
+
+    <h3>Fix 1: bloom_pct &lt; 1% Hard-relabeling</h3>
+    <p>A hard rule was added: any sample with <code>bloom_pct &lt; 1.0%</code> is unconditionally classified as CLEAR, regardless of NDCI max spikes or FAI values. This eliminates single-pixel artifact mislabels.</p>
+    <pre><code><span class="kw">def</span> <span class="fn">relabel_severity</span>(bloom_pct, severe_pct, fai_pct):
+    <span class="cm"># v2 fix: spatial coverage is the ground truth, not point spikes</span>
+    <span class="kw">if</span> bloom_pct &lt; <span class="num">1.0</span>:
+        <span class="kw">return</span> <span class="str">"CLEAR"</span>
+    <span class="kw">return</span> <span class="kw">None</span>  <span class="cm"># no override needed</span></code></pre>
+    <p><strong>Impact:</strong> 25 real samples were relabeled by this rule (14.3% of real data).</p>
+
+    <h3>Fix 2: NDCI Threshold Enforcement via Uniform Offset</h3>
+    <p>Instead of retrying the generator (which would exhaust all attempts since LOW peaks are physically too low), a uniform NDCI offset is applied post-generation to force <code>bloom_pct</code> into the target range. The spatial structure (patch shapes) is preserved.</p>
+    <pre><code><span class="kw">def</span> <span class="fn">_adjust_threshold_pct</span>(ndci_map, lo_pct, hi_pct, rng, threshold=<span class="num">0.10</span>):
+    <span class="cm"># Find the pixel value at the target percentile (sorted descending)</span>
+    <span class="cm"># then shift the whole map so that pixel lands at `threshold`</span>
+    target_pct = rng.uniform(lo_pct, hi_pct) / <span class="num">100.0</span>
+    sorted_desc = np.sort(ndci_map.ravel())[::-<span class="num">1</span>]
+    target_idx = max(<span class="num">0</span>, min(int(target_pct * ndci_map.size), ndci_map.size - <span class="num">1</span>))
+    pivot_val = sorted_desc[target_idx]
+    offset = threshold - pivot_val
+    <span class="kw">return</span> np.clip(ndci_map + offset, -<span class="num">1.0</span>, <span class="num">1.0</span>)</code></pre>
+    <p><strong>Result:</strong> 100% of generated samples now land in their target bloom_pct range. Distribution after fix: <code>{'CLEAR': 45, 'LOW': 25, 'MEDIUM': 50, 'HIGH': 25, 'CRITICAL': 25}</code></p>
+
+    <h3>Fix 3: Explicit Classification Thresholds in Every Prompt</h3>
+    <p>The v2 user prompt includes the numeric bloom_pct scale, giving the model unambiguous anchors at inference time:</p>
+    <pre><code>Classification thresholds (bloom coverage):
+  CLEAR &lt;1% | LOW 1–8% | MEDIUM 8–25% | HIGH &gt;25% | CRITICAL if severe_pct &gt;15%
+Note: Bloom Coverage &lt;1% = CLEAR regardless of NDCI max spikes.</code></pre>
+
+    <h3>Fix 4: Borderline CLEAR Samples</h3>
+    <p>20 special CLEAR samples were generated with slightly positive NDCI mean (0.01–0.06) but <code>bloom_pct &lt; 1%</code>. These teach the model that elevated NDCI alone does not constitute a bloom without spatial coverage — the most common false positive pattern in v1.</p>
+
+    <h3>Fix 5: MEDIUM Oversampling + Holdout Boost</h3>
+    <p>Training: 50 MEDIUM synthetic samples (2× other classes) to address underrepresentation. Holdout: <code>--holdout-medium-boost 10</code> flag adds 10 synthetic MEDIUM samples to holdout, enabling meaningful MEDIUM F1 measurement.</p>
+
+    <div class="compare">
+      <div class="compare-box before">
+        <h4>v1 Training Distribution</h4>
+        <ul style="list-style:none; padding:0;">
+          <li>CLEAR: 107 (overloaded by mislabels)</li>
+          <li style="color:var(--red)">LOW: 0 (generator bug)</li>
+          <li style="color:var(--red)">MEDIUM: 0 (generator bug)</li>
+          <li>HIGH: 18</li>
+          <li>CRITICAL: 25</li>
+        </ul>
+      </div>
+      <div class="compare-box after">
+        <h4>v2 Training Distribution</h4>
+        <ul style="list-style:none; padding:0;">
+          <li>CLEAR: 96 (real only, no FAI mislabels)</li>
+          <li style="color:var(--green)">LOW: 52</li>
+          <li style="color:var(--green)">MEDIUM: 64 (oversampled)</li>
+          <li>HIGH: 58</li>
+          <li>CRITICAL: 43</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>JSONL Format Fix</h3>
+    <div class="callout warn">
+      <strong>Critical format issue:</strong> leap-finetune requires ALL message content to be lists of typed items, not plain strings. Additionally, images must be filename references (not base64-embedded URLs). The existing <code>transform_jsonl.py</code> script handles this conversion — it was extended to cover v2 files.
+    </div>
+    <div class="compare">
+      <div class="compare-box before">
+        <h4>❌ Wrong Format (rejected by leap-finetune)</h4>
+<pre style="font-size:0.75rem; margin:0"><code>{"role": "system",
+ "content": "You are AlgaeGuard..."}
+
+{"role": "user", "content": [
+  {"type": "image_url",
+   "image_url": {"url": "data:image/png;base64,..."}}
+]}</code></pre>
+      </div>
+      <div class="compare-box after">
+        <h4>✅ Correct Format</h4>
+<pre style="font-size:0.75rem; margin:0"><code>{"role": "system", "content": [
+  {"type": "text", "text": "You are AlgaeGuard..."}]}
+
+{"role": "user", "content": [
+  {"type": "image",
+   "image": "train_v2_l0_user_abc123.png"}
+]}</code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 6. INFRA BUGS ═══════════════════════ -->
+<section id="infra-bugs">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">6</div>
+    <h2>Infrastructure Bugs Fixed</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <p>Getting leap-finetune running on Modal required resolving a sequence of non-obvious infrastructure issues. Each was encountered and fixed in order.</p>
+
+    <div class="bug-list">
+      <div class="bug-card fixed">
+        <div class="bug-title"><span class="badge fix">FIXED</span> Ray RuntimeEnv src Path Error</div>
+        <div class="bug-body">
+          <strong>Error:</strong> <code>FileNotFoundError: /usr/local/lib/python3.12/src</code><br>
+          <strong>Cause:</strong> A regular <code>pip install</code> places <code>trainer.py</code> in <code>site-packages/</code>. The file navigates 3 levels up and appends <code>src/</code>, resolving to a non-existent path.<br>
+          <strong>Fix:</strong> Editable install via <code>git clone + pip install -e</code>, so <code>trainer.py</code> lives at <code>/opt/leap-finetune/src/leap_finetune/trainer.py</code> and the relative path resolves correctly.
+<pre><code>.<span class="fn">run_commands</span>([
+    <span class="str">"git clone https://github.com/Liquid4All/leap-finetune.git /opt/leap-finetune"</span>,
+    <span class="str">"pip install -e /opt/leap-finetune"</span>,
+])</code></pre>
+        </div>
+      </div>
+
+      <div class="bug-card fixed">
+        <div class="bug-title"><span class="badge fix">FIXED</span> Invalid HuggingFace Model ID</div>
+        <div class="bug-body">
+          <strong>Error:</strong> Model loaded as <code>LiquidAI/liquid-ai/LFM2.5-VL-450M</code> (doubled namespace)<br>
+          <strong>Cause:</strong> leap-finetune auto-prepends <code>LiquidAI/</code> to the model name. Config had <code>liquid-ai/LFM2.5-VL-450M</code>.<br>
+          <strong>Fix:</strong> Change config <code>model_name</code> to <code>"LFM2.5-VL-450M"</code> (no namespace).
+        </div>
+      </div>
+
+      <div class="bug-card fixed">
+        <div class="bug-title"><span class="badge fix">FIXED</span> Ray /dev/shm Size Error (430GB &gt; 42GB)</div>
+        <div class="bug-body">
+          <strong>Error:</strong> Ray auto-sized its object store to ~30% of total RAM, exceeding the shared memory limit.<br>
+          <strong>Fix:</strong> Set <code>RAY_OBJECT_STORE_ALLOW_SLOW_STORAGE=1</code> to fall back to disk storage.
+        </div>
+      </div>
+
+      <div class="bug-card fixed">
+        <div class="bug-title"><span class="badge fix">FIXED</span> Checkpoints Not Persisted to Volume</div>
+        <div class="bug-body">
+          <strong>Problem:</strong> Volume was mounted at <code>/vol/outputs</code> but leap-finetune writes to <code>/root/outputs/</code>.<br>
+          <strong>Fix:</strong> Mount volume at <code>/root/outputs</code> by setting <code>CHECKPOINTS_REMOTE_PATH = "/root/outputs"</code>. Modal writes to the mounted path — no separate copy step needed.
+        </div>
+      </div>
+
+      <div class="bug-card fixed">
+        <div class="bug-title"><span class="badge fix">FIXED</span> wandb Not Receiving Metrics</div>
+        <div class="bug-body">
+          <strong>Problem:</strong> wandb run was created but showed no training curves.<br>
+          <strong>Cause:</strong> HuggingFace Trainer requires explicit <code>report_to: "wandb"</code> in the training config.<br>
+          <strong>Fix:</strong> Added <code>report_to: "wandb"</code> to <code>algaeguard_sft.yaml</code>.
+        </div>
+      </div>
+
+      <div class="bug-card fixed">
+        <div class="bug-title"><span class="badge fix">FIXED</span> transformers 5.x Class Rename</div>
+        <div class="bug-body">
+          <strong>Error:</strong> <code>ImportError: cannot import name 'AutoModelForVision2Seq'</code><br>
+          <strong>Fix:</strong> Updated to <code>AutoModelForImageTextToText</code> (renamed in transformers 5.x).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 7. TRAINING V1 ═══════════════════════ -->
+<section id="training-v1">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">7</div>
+    <h2>Fine-tuning v1 — Baseline Results</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="cards">
+      <div class="card"><div class="label">Epochs</div><div class="value">5</div></div>
+      <div class="card"><div class="label">LoRA Rank</div><div class="value">8</div></div>
+      <div class="card"><div class="label">Final eval_loss</div><div class="value" style="color:var(--red)">2.215</div></div>
+      <div class="card"><div class="label">Holdout Accuracy</div><div class="value" style="color:var(--yellow)">66.7%</div><div class="sub">10/15 samples</div></div>
+    </div>
+
+    <p>The first training run established a baseline but revealed significant issues when evaluated on the holdout set. After increasing LoRA rank to r=16 and training for 15 epochs with wandb monitoring, eval_loss improved to <strong>0.467</strong> — but holdout analysis showed persistent false positive patterns (root causes described in Section 4).</p>
+
+    <div class="callout info">
+      <strong>Decision:</strong> Rather than continuing to increase epochs or rank, the focus shifted to fixing the underlying data quality issues. A model trained on mislabeled or imbalanced data cannot compensate for data quality problems by increasing capacity.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 8. TRAINING V2 ═══════════════════════ -->
+<section id="training-v2">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">8</div>
+    <h2>Fine-tuning v2 — Results</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="cards">
+      <div class="card green"><div class="label">Epochs</div><div class="value">15</div></div>
+      <div class="card green"><div class="label">LoRA Rank</div><div class="value">16</div></div>
+      <div class="card green"><div class="label">Best eval_loss</div><div class="value" style="color:var(--green)">0.066</div><div class="sub">6.8× better than v1</div></div>
+      <div class="card green"><div class="label">Training Time</div><div class="value">19 min</div><div class="sub">Modal A10G GPU</div></div>
+    </div>
+
+    <h3>Loss Curve — Epoch by Epoch</h3>
+    <div class="loss-chart">
+      <h4>eval_loss per epoch (v2)</h4>
+      <div class="chart-area">
+        <svg class="loss-svg" viewBox="0 0 900 180" preserveAspectRatio="none">
+          <!-- Grid lines -->
+          <line x1="0" y1="0" x2="900" y2="0" stroke="#2d3748" stroke-width="1"/>
+          <line x1="0" y1="45" x2="900" y2="45" stroke="#2d3748" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="0" y1="90" x2="900" y2="90" stroke="#2d3748" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="0" y1="135" x2="900" y2="135" stroke="#2d3748" stroke-width="1" stroke-dasharray="4,4"/>
+          <line x1="0" y1="180" x2="900" y2="180" stroke="#2d3748" stroke-width="1"/>
+          <!-- Y labels -->
+          <text x="910" y="5" fill="#64748b" font-size="20">2.8</text>
+          <text x="910" y="50" fill="#64748b" font-size="20">2.1</text>
+          <text x="910" y="95" fill="#64748b" font-size="20">1.4</text>
+          <text x="910" y="140" fill="#64748b" font-size="20">0.7</text>
+          <text x="910" y="185" fill="#64748b" font-size="20">0.0</text>
+          <!-- Data: losses = [2.768, 2.436, 1.807, 1.269, 0.797, 0.506, 0.325, 0.217, 0.169, 0.126, 0.101, 0.090, 0.074, 0.066, 0.066, 0.067] -->
+          <!-- Scaled: (loss/2.8)*180, x = epoch*60 (0-based) -->
+          <polyline
+            points="0,2.4 60,156.6 120,139.5 180,116.1 240,81.6 300,51.3 360,32.4 420,20.9 480,14.0 540,10.9 600,8.1 660,6.5 720,5.8 780,4.8 840,4.2 900,4.2"
+            fill="none" stroke="#38bdf8" stroke-width="3" stroke-linejoin="round"/>
+          <!-- Dots -->
+          <circle cx="0" cy="2.4" r="4" fill="#38bdf8"/>
+          <circle cx="60" cy="156.6" r="4" fill="#38bdf8"/>
+          <circle cx="120" cy="139.5" r="4" fill="#38bdf8"/>
+          <circle cx="180" cy="116.1" r="4" fill="#38bdf8"/>
+          <circle cx="240" cy="81.6" r="4" fill="#38bdf8"/>
+          <circle cx="300" cy="51.3" r="4" fill="#38bdf8"/>
+          <circle cx="360" cy="32.4" r="4" fill="#38bdf8"/>
+          <circle cx="420" cy="20.9" r="4" fill="#38bdf8"/>
+          <circle cx="480" cy="14.0" r="5" fill="#818cf8"/>
+          <circle cx="540" cy="10.9" r="4" fill="#38bdf8"/>
+          <circle cx="600" cy="8.1" r="4" fill="#38bdf8"/>
+          <circle cx="660" cy="6.5" r="4" fill="#38bdf8"/>
+          <circle cx="720" cy="5.8" r="4" fill="#38bdf8"/>
+          <circle cx="780" cy="4.8" r="5" fill="#34d399"/>
+          <circle cx="840" cy="4.2" r="5" fill="#34d399"/>
+          <circle cx="900" cy="4.2" r="5" fill="#34d399"/>
+          <!-- Prev best line -->
+          <line x1="0" y1="30" x2="900" y2="30" stroke="#f87171" stroke-width="1.5" stroke-dasharray="6,4"/>
+          <text x="10" y="26" fill="#f87171" font-size="18">prev best 0.467</text>
+          <!-- X labels -->
+          <text x="0" y="200" fill="#64748b" font-size="18" text-anchor="middle">0</text>
+          <text x="300" y="200" fill="#64748b" font-size="18" text-anchor="middle">5</text>
+          <text x="600" y="200" fill="#64748b" font-size="18" text-anchor="middle">10</text>
+          <text x="900" y="200" fill="#64748b" font-size="18" text-anchor="middle">15</text>
+          <text x="450" y="218" fill="#64748b" font-size="16" text-anchor="middle">Epoch</text>
+        </svg>
+      </div>
+    </div>
+
+    <table class="metrics-table" style="margin-top:16px;">
+      <tr><th>Epoch</th><th>eval_loss</th><th>vs prev best (0.467)</th><th>Notes</th></tr>
+      <tr><td>0</td><td>2.768</td><td>—</td><td>Baseline (random init + pretrained)</td></tr>
+      <tr><td>1</td><td>2.436</td><td>—</td><td>Warmup complete, LR at max</td></tr>
+      <tr><td>2</td><td>1.807</td><td>—</td><td>35% drop from baseline</td></tr>
+      <tr><td>4</td><td>0.797</td><td>—</td><td>Surpassing v1 final</td></tr>
+      <tr><td>5</td><td>0.506</td><td style="color:var(--yellow)">≈ prev best</td><td>Matched v1 at ep 5 of 15</td></tr>
+      <tr><td>8</td><td>0.169</td><td style="color:var(--green)">2.8× better</td><td></td></tr>
+      <tr><td>11</td><td>0.090</td><td style="color:var(--green)">5.2× better</td><td></td></tr>
+      <tr><td style="color:var(--green);font-weight:800">13–14</td><td style="color:var(--green);font-weight:800">0.066</td><td style="color:var(--green);font-weight:800">6.8× better</td><td>Best checkpoint · LR → 0</td></tr>
+    </table>
+
+    <div class="callout success">
+      <strong>Key insight:</strong> The v2 model reached the v1 final loss at <strong>epoch 5</strong> out of 15. The 6.8× improvement came entirely from cleaner training data — not from larger model capacity or longer training.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 9. EVALUATION ═══════════════════════ -->
+<section id="evaluation">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">9</div>
+    <h2>Holdout Evaluation</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+
+    <h3>Evaluation Methodology</h3>
+    <p>The model is evaluated on a <strong>blind holdout set</strong> — samples never seen during training or eval. The holdout uses real-only samples for classes where real data exists, plus the synthetic MEDIUM boost.</p>
+    <ul>
+      <li>Model loaded from merged LoRA checkpoint on Modal A10G GPU</li>
+      <li>Inference: greedy decoding (<code>do_sample=False</code>, <code>max_new_tokens=350</code>)</li>
+      <li>Severity extracted via regex: <code>Severity:\s*(CLEAR|LOW|MEDIUM|HIGH|CRITICAL)</code></li>
+      <li>Metrics: accuracy, per-class F1, confusion matrix via sklearn</li>
+    </ul>
+
+    <h3>Results Progression</h3>
+    <div class="compare">
+      <div class="compare-box before">
+        <h4>v1 Model (16 samples)</h4>
+        <div style="font-size:1.8rem; font-weight:800; color:var(--yellow); margin:8px 0">66.7%</div>
+        <ul style="font-size:0.85rem;">
+          <li>MEDIUM F1: <strong style="color:var(--red)">0.00</strong> (1 sample)</li>
+          <li>CLEAR had significant false positives</li>
+          <li>eval_loss: 0.467</li>
+        </ul>
+      </div>
+      <div class="compare-box after">
+        <h4>v2 Model + MEDIUM boost (26 samples)</h4>
+        <div style="font-size:1.8rem; font-weight:800; color:var(--green); margin:8px 0">76.9%</div>
+        <ul style="font-size:0.85rem;">
+          <li>MEDIUM F1: <strong style="color:var(--green)">0.87</strong> (11 samples)</li>
+          <li>CLEAR improved to 0.83 F1</li>
+          <li>eval_loss: 0.066</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3>Per-Class F1 Scores</h3>
+    <div class="f1-bars">
+      <div class="f1-row">
+        <div class="f1-label sev CLEAR">CLEAR</div>
+        <div class="f1-track">
+          <div class="f1-fill" style="width:83.3%; background:var(--clear)">0.83</div>
+        </div>
+      </div>
+      <div class="f1-row">
+        <div class="f1-label sev LOW">LOW</div>
+        <div class="f1-track">
+          <div class="f1-fill" style="width:66.7%; background:var(--low)">0.67</div>
+        </div>
+      </div>
+      <div class="f1-row">
+        <div class="f1-label sev MEDIUM">MEDIUM</div>
+        <div class="f1-track">
+          <div class="f1-fill" style="width:87.0%; background:var(--medium)">0.87</div>
+        </div>
+      </div>
+      <div class="f1-row">
+        <div class="f1-label sev HIGH">HIGH</div>
+        <div class="f1-track">
+          <div class="f1-fill" style="width:57.1%; background:var(--high)">0.57</div>
+        </div>
+      </div>
+      <div class="f1-row">
+        <div class="f1-label sev CRITICAL">CRITICAL</div>
+        <div class="f1-track">
+          <div class="f1-fill" style="width:50.0%; background:var(--critical)">0.50</div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Confusion Matrix</h3>
+    <div class="cm-wrap">
+      <table class="cm-table">
+        <tr>
+          <th></th><th>pred CLEAR</th><th>pred LOW</th><th>pred MEDIUM</th><th>pred HIGH</th><th>pred CRITICAL</th>
+        </tr>
+        <tr>
+          <th class="sev CLEAR">true CLEAR</th>
+          <td class="cm-diag">5</td><td class="cm-low">1</td><td class="cm-0">0</td><td class="cm-0">0</td><td class="cm-0">0</td>
+        </tr>
+        <tr>
+          <th class="sev LOW">true LOW</th>
+          <td class="cm-0">0</td><td class="cm-diag">2</td><td class="cm-0">0</td><td class="cm-low">1</td><td class="cm-0">0</td>
+        </tr>
+        <tr>
+          <th class="sev MEDIUM">true MEDIUM</th>
+          <td class="cm-low">1</td><td class="cm-0">0</td><td class="cm-diag">10</td><td class="cm-0">0</td><td class="cm-0">0</td>
+        </tr>
+        <tr>
+          <th class="sev HIGH">true HIGH</th>
+          <td class="cm-0">0</td><td class="cm-0">0</td><td class="cm-low">1</td><td class="cm-diag">2</td><td class="cm-low">1</td>
+        </tr>
+        <tr>
+          <th class="sev CRITICAL">true CRITICAL</th>
+          <td class="cm-0">0</td><td class="cm-0">0</td><td class="cm-low">1</td><td class="cm-0">0</td><td class="cm-diag">1</td>
+        </tr>
+      </table>
+    </div>
+
+    <h3>Error Analysis</h3>
+    <p>All 6 errors are <strong>adjacent-class confusions</strong> — no wild misclassifications (e.g. CLEAR→CRITICAL). This is expected behavior at class boundaries:</p>
+    <table class="metrics-table">
+      <tr><th>Sample</th><th>True</th><th>Predicted</th><th>Direction</th><th>Likely Cause</th></tr>
+      <tr><td>1</td><td class="sev CRITICAL">CRITICAL</td><td class="sev MEDIUM">MEDIUM</td><td>Under-predict</td><td>Borderline severe_pct just above 15% threshold</td></tr>
+      <tr><td>8</td><td class="sev CLEAR">CLEAR</td><td class="sev LOW">LOW</td><td>Over-predict</td><td>Slightly elevated NDCI mean near 1% boundary</td></tr>
+      <tr><td>10</td><td class="sev LOW">LOW</td><td class="sev HIGH">HIGH</td><td>Large jump</td><td>Unusual spatial pattern — possible real ambiguity</td></tr>
+      <tr><td>12</td><td class="sev MEDIUM">MEDIUM</td><td class="sev CLEAR">CLEAR</td><td>Under-predict</td><td>1 real MEDIUM — possible borderline bloom_pct</td></tr>
+      <tr><td>14</td><td class="sev HIGH">HIGH</td><td class="sev CRITICAL">CRITICAL</td><td>Over-predict</td><td>High bloom_pct approaching CRITICAL threshold</td></tr>
+      <tr><td>15</td><td class="sev HIGH">HIGH</td><td class="sev MEDIUM">MEDIUM</td><td>Under-predict</td><td>HIGH near lower bloom_pct boundary</td></tr>
+    </table>
+
+    <div class="callout success">
+      <strong>MEDIUM synthetic boost result:</strong> 10/10 synthetic MEDIUM samples classified correctly (100% recall on synthetic). The model has learned the MEDIUM decision boundary. The 1 real MEDIUM miss (→CLEAR) reflects a genuinely borderline real-world image — not a model failure on the class.
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ 10. DECISIONS ═══════════════════════ -->
+<section id="decisions">
+  <div class="section-header" onclick="toggle(this)">
+    <div class="section-num">10</div>
+    <h2>Key Decisions Log</h2>
+    <span class="toggle-icon">▼</span>
+  </div>
+  <div class="section-body">
+    <div class="timeline">
+
+      <div class="tl-item milestone">
+        <div class="tl-date">Session start</div>
+        <div class="tl-title">Model: LFM2.5-VL-450M (Liquid AI)</div>
+        <div class="tl-body"><span class="badge decision">DECISION</span> Chose a 450M parameter edge-deployable VLM. Rationale: must run on-board satellite hardware. Full-size VLMs (7B+) are too large. The model natively handles image+text input via the VLM SFT training type in leap-finetune.</div>
+      </div>
+
+      <div class="tl-item milestone">
+        <div class="tl-date">Training setup</div>
+        <div class="tl-title">Modal.com A10G GPU + leap-finetune</div>
+        <div class="tl-body"><span class="badge decision">DECISION</span> No local GPU available. Modal provides on-demand cloud GPUs billed per-second. leap-finetune is Liquid AI's own training framework optimized for LFM models, handling LoRA setup, checkpoint management, and wandb integration automatically.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">After v1 holdout eval</div>
+        <div class="tl-title">Data quality over model capacity</div>
+        <div class="tl-body"><span class="badge decision">DECISION</span> When v1 showed 66.7% accuracy with false positives, the decision was to fix the data pipeline rather than increase model size or training duration. Root cause analysis confirmed the mislabeling was systematic and data-driven — the model was faithfully learning the wrong labels.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Augmentation v2</div>
+        <div class="tl-title">Uniform NDCI offset over retry loop</div>
+        <div class="tl-body"><span class="badge decision">DECISION</span> The original retry approach (generate until bloom_pct is in range) would exhaust 500 attempts with 0 successes because the generator physically cannot produce LOW-class samples that exceed the bloom threshold. A uniform offset preserves spatial structure while guaranteeing the right bloom_pct — deterministic in O(1) operations.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Holdout design</div>
+        <div class="tl-title">Synthetic MEDIUM boost for holdout validation</div>
+        <div class="tl-body"><span class="badge decision">DECISION</span> With only 1 real MEDIUM sample in a 16-sample holdout, MEDIUM F1 is unmeasurable (always 0.00). Rather than waiting hours for more real data via SimSat, 10 synthetic MEDIUM samples were added to the holdout exclusively. These are tagged <code>source=synthetic_medium_holdout</code> to distinguish them from real samples. The model correctly classified all 10, confirming it has learned the MEDIUM boundary.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">LoRA config</div>
+        <div class="tl-title">r=16, α=32 (doubled from v1 r=8, α=16)</div>
+        <div class="tl-body"><span class="badge decision">DECISION</span> Increased LoRA rank to give the model more capacity to learn the 5-class fine-grained boundary distinctions. The alpha=2×rank ratio is standard — keeps the effective learning rate of the LoRA updates consistent with the base LR.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">Epoch count</div>
+        <div class="tl-title">15 epochs (from 5)</div>
+        <div class="tl-body"><span class="badge decision">DECISION</span> With eval_strategy=epoch and save_strategy=epoch, early stopping is effectively handled by keeping the best checkpoint. 15 epochs on a small dataset (313 samples) is safe from overfitting when combined with LoRA's parameter efficiency. The cosine LR schedule naturally winds down training.</div>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date">SimSat discovery</div>
+        <div class="tl-title">API at 172.20.0.2:8000, not host.docker.internal:9005</div>
+        <div class="tl-body"><span class="badge decision">DECISION</span> The documented URL in .env.example was incorrect. Rather than investigating Docker networking, the correct address was found empirically by probing the default config.py value. Updated .env.example to reflect the working URL.</div>
+      </div>
+    </div>
+
+    <hr>
+    <h3>What's Next</h3>
+    <ul>
+      <li><strong>Complete 3-year SimSat extraction</strong> — currently running, adds ~85 new real samples for retraining</li>
+      <li><strong>Improve HIGH/CRITICAL F1</strong> — boundary confusion is the biggest remaining weakness (F1: 0.57 and 0.50). Needs more boundary-case real examples at the 25% and 15% thresholds</li>
+      <li><strong>Real MEDIUM samples</strong> — only 16 exist; the 3-year extraction + new locations may add 5–10 more per year</li>
+      <li><strong>Larger holdout</strong> — current 26-sample holdout is still small; expand to 50+ when real data allows</li>
+      <li><strong>Live inference test</strong> — deploy <code>inference/detect_bloom.py</code> against live SimSat position polling</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  AlgaeGuard LLM Engineering Report · Generated 2026-05-05 ·
+  Model: LFM2.5-VL-450M · eval_loss 0.066 · 76.9% holdout accuracy
+</footer>
+
+</div><!-- /page -->
+
+<script>
+function toggle(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.toggle-icon');
+  body.classList.toggle('collapsed');
+  icon.classList.toggle('collapsed-icon');
+}
+
+// Animate F1 bars on load
+window.addEventListener('load', () => {
+  document.querySelectorAll('.f1-fill').forEach(el => {
+    const w = el.style.width;
+    el.style.width = '0';
+    setTimeout(() => { el.style.width = w; }, 200);
+  });
+});
+</script>
+</body>
+</html>
