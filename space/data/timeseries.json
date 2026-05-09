@@ -1,0 +1,1976 @@
+{
+  "chesapeake_bay": [
+    {
+      "date": "2022-01-15",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0134,
+      "ndci_max": 0.5176,
+      "bloom_pct": 3.58,
+      "severe_pct": 0.06,
+      "image": "chesapeake_bay_2022-01-15_cmap.png"
+    },
+    {
+      "date": "2022-02-12",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0111,
+      "ndci_max": 0.0233,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-02-12_cmap.png"
+    },
+    {
+      "date": "2022-03-12",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0837,
+      "ndci_max": 0.98,
+      "bloom_pct": 0.02,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2022-03-12_cmap.png"
+    },
+    {
+      "date": "2022-04-23",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0112,
+      "ndci_max": 0.6456,
+      "bloom_pct": 0.07,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-04-23_cmap.png"
+    },
+    {
+      "date": "2022-05-14",
+      "severity": "LOW",
+      "ndci_mean": 0.0169,
+      "ndci_max": 0.3261,
+      "bloom_pct": 2.68,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-05-14_cmap.png"
+    },
+    {
+      "date": "2022-07-02",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0124,
+      "ndci_max": 0.2207,
+      "bloom_pct": 0.01,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-07-02_cmap.png"
+    },
+    {
+      "date": "2022-07-09",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0031,
+      "ndci_max": 0.427,
+      "bloom_pct": 0.14,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-07-09_cmap.png"
+    },
+    {
+      "date": "2022-07-16",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0369,
+      "ndci_max": 0.8092,
+      "bloom_pct": 0.71,
+      "severe_pct": 0.02,
+      "image": "chesapeake_bay_2022-07-16_cmap.png"
+    },
+    {
+      "date": "2022-08-06",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.04,
+      "ndci_max": 0.5585,
+      "bloom_pct": 0.84,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-08-06_cmap.png"
+    },
+    {
+      "date": "2022-08-13",
+      "severity": "LOW",
+      "ndci_mean": 0.0192,
+      "ndci_max": 0.5636,
+      "bloom_pct": 1.23,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-08-13_cmap.png"
+    },
+    {
+      "date": "2022-08-20",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0758,
+      "ndci_max": 0.9935,
+      "bloom_pct": 0.16,
+      "severe_pct": 0.02,
+      "image": "chesapeake_bay_2022-08-20_cmap.png"
+    },
+    {
+      "date": "2022-08-27",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0306,
+      "ndci_max": 0.643,
+      "bloom_pct": 0.26,
+      "severe_pct": 0.02,
+      "image": "chesapeake_bay_2022-08-27_cmap.png"
+    },
+    {
+      "date": "2022-10-01",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1014,
+      "ndci_max": 0.8182,
+      "bloom_pct": 0.31,
+      "severe_pct": 0.07,
+      "image": "chesapeake_bay_2022-10-01_cmap.png"
+    },
+    {
+      "date": "2022-10-08",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0699,
+      "ndci_max": 0.8056,
+      "bloom_pct": 0.03,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2022-10-08_cmap.png"
+    },
+    {
+      "date": "2022-10-29",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0541,
+      "ndci_max": 0.9933,
+      "bloom_pct": 2.61,
+      "severe_pct": 0.13,
+      "image": "chesapeake_bay_2022-10-29_cmap.png"
+    },
+    {
+      "date": "2022-11-26",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.2744,
+      "ndci_max": 0.5504,
+      "bloom_pct": 0.01,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-11-26_cmap.png"
+    },
+    {
+      "date": "2022-12-03",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1917,
+      "ndci_max": 0.2,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-12-03_cmap.png"
+    },
+    {
+      "date": "2022-12-17",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0904,
+      "ndci_max": 0.4201,
+      "bloom_pct": 0.42,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-12-17_cmap.png"
+    },
+    {
+      "date": "2022-12-24",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.3049,
+      "ndci_max": 0.4156,
+      "bloom_pct": 0.01,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2022-12-24_cmap.png"
+    },
+    {
+      "date": "2023-02-11",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.2057,
+      "ndci_max": 0.3235,
+      "bloom_pct": 0.03,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-02-11_cmap.png"
+    },
+    {
+      "date": "2023-02-25",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0698,
+      "ndci_max": 0.689,
+      "bloom_pct": 0.84,
+      "severe_pct": 0.02,
+      "image": "chesapeake_bay_2023-02-25_cmap.png"
+    },
+    {
+      "date": "2023-03-04",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0698,
+      "ndci_max": 0.689,
+      "bloom_pct": 0.84,
+      "severe_pct": 0.02,
+      "image": "chesapeake_bay_2023-03-04_cmap.png"
+    },
+    {
+      "date": "2023-03-18",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.2067,
+      "ndci_max": 0.9273,
+      "bloom_pct": 0.01,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2023-03-18_cmap.png"
+    },
+    {
+      "date": "2023-04-01",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.099,
+      "ndci_max": 0.9968,
+      "bloom_pct": 0.07,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-04-01_cmap.png"
+    },
+    {
+      "date": "2023-04-15",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0468,
+      "ndci_max": 0.2255,
+      "bloom_pct": 0.08,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-04-15_cmap.png"
+    },
+    {
+      "date": "2023-05-13",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0078,
+      "ndci_max": 0.1278,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-05-13_cmap.png"
+    },
+    {
+      "date": "2023-07-15",
+      "severity": "LOW",
+      "ndci_mean": 0.0228,
+      "ndci_max": 0.3722,
+      "bloom_pct": 1.01,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2023-07-15_cmap.png"
+    },
+    {
+      "date": "2023-08-12",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0051,
+      "ndci_max": 0.4994,
+      "bloom_pct": 0.82,
+      "severe_pct": 0.02,
+      "image": "chesapeake_bay_2023-08-12_cmap.png"
+    },
+    {
+      "date": "2023-08-19",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0,
+      "ndci_max": 0.4896,
+      "bloom_pct": 0.06,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-08-19_cmap.png"
+    },
+    {
+      "date": "2023-08-26",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0,
+      "ndci_max": 0.4896,
+      "bloom_pct": 0.06,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-08-26_cmap.png"
+    },
+    {
+      "date": "2023-09-09",
+      "severity": "CLEAR",
+      "ndci_mean": 0.004,
+      "ndci_max": 0.5118,
+      "bloom_pct": 0.38,
+      "severe_pct": 0.04,
+      "image": "chesapeake_bay_2023-09-09_cmap.png"
+    },
+    {
+      "date": "2023-10-07",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0196,
+      "ndci_max": 0.5891,
+      "bloom_pct": 0.03,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-10-07_cmap.png"
+    },
+    {
+      "date": "2023-10-14",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0697,
+      "ndci_max": 0.7835,
+      "bloom_pct": 0.17,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2023-10-14_cmap.png"
+    },
+    {
+      "date": "2023-11-04",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0761,
+      "ndci_max": 0.4899,
+      "bloom_pct": 0.07,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-11-04_cmap.png"
+    },
+    {
+      "date": "2023-11-18",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1444,
+      "ndci_max": 0.9954,
+      "bloom_pct": 0.81,
+      "severe_pct": 0.03,
+      "image": "chesapeake_bay_2023-11-18_cmap.png"
+    },
+    {
+      "date": "2023-11-25",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1444,
+      "ndci_max": 0.9954,
+      "bloom_pct": 0.81,
+      "severe_pct": 0.03,
+      "image": "chesapeake_bay_2023-11-25_cmap.png"
+    },
+    {
+      "date": "2023-12-16",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0951,
+      "ndci_max": 0.9623,
+      "bloom_pct": 2.98,
+      "severe_pct": 0.35,
+      "image": "chesapeake_bay_2023-12-16_cmap.png"
+    },
+    {
+      "date": "2023-12-23",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0734,
+      "ndci_max": 0.484,
+      "bloom_pct": 0.21,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2023-12-23_cmap.png"
+    },
+    {
+      "date": "2024-01-06",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.155,
+      "ndci_max": 0.5074,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-01-06_cmap.png"
+    },
+    {
+      "date": "2024-01-13",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1489,
+      "ndci_max": 0.9286,
+      "bloom_pct": 1.01,
+      "severe_pct": 0.23,
+      "image": "chesapeake_bay_2024-01-13_cmap.png"
+    },
+    {
+      "date": "2024-01-20",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1489,
+      "ndci_max": 0.9286,
+      "bloom_pct": 1.01,
+      "severe_pct": 0.23,
+      "image": "chesapeake_bay_2024-01-20_cmap.png"
+    },
+    {
+      "date": "2024-02-17",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0485,
+      "ndci_max": 0.9487,
+      "bloom_pct": 0.98,
+      "severe_pct": 0.22,
+      "image": "chesapeake_bay_2024-02-17_cmap.png"
+    },
+    {
+      "date": "2024-02-24",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0951,
+      "ndci_max": 0.7213,
+      "bloom_pct": 0.04,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2024-02-24_cmap.png"
+    },
+    {
+      "date": "2024-03-02",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0529,
+      "ndci_max": 0.3902,
+      "bloom_pct": 0.08,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-03-02_cmap.png"
+    },
+    {
+      "date": "2024-03-23",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0249,
+      "ndci_max": 0.7331,
+      "bloom_pct": 0.08,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-03-23_cmap.png"
+    },
+    {
+      "date": "2024-03-30",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0161,
+      "ndci_max": 0.5231,
+      "bloom_pct": 0.02,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-03-30_cmap.png"
+    },
+    {
+      "date": "2024-05-04",
+      "severity": "LOW",
+      "ndci_mean": 0.0174,
+      "ndci_max": 0.6563,
+      "bloom_pct": 1.9,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-05-04_cmap.png"
+    },
+    {
+      "date": "2024-06-01",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.011,
+      "ndci_max": 0.3521,
+      "bloom_pct": 0.6,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2024-06-01_cmap.png"
+    },
+    {
+      "date": "2024-06-22",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0196,
+      "ndci_max": 0.3004,
+      "bloom_pct": 0.01,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-06-22_cmap.png"
+    },
+    {
+      "date": "2024-07-06",
+      "severity": "CLEAR",
+      "ndci_mean": 0.015,
+      "ndci_max": 0.1753,
+      "bloom_pct": 0.01,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-07-06_cmap.png"
+    },
+    {
+      "date": "2024-08-03",
+      "severity": "LOW",
+      "ndci_mean": 0.0356,
+      "ndci_max": 0.4466,
+      "bloom_pct": 2.32,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-08-03_cmap.png"
+    },
+    {
+      "date": "2024-08-24",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0294,
+      "ndci_max": 0.7041,
+      "bloom_pct": 0.42,
+      "severe_pct": 0.03,
+      "image": "chesapeake_bay_2024-08-24_cmap.png"
+    },
+    {
+      "date": "2024-08-31",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0189,
+      "ndci_max": 0.704,
+      "bloom_pct": 0.04,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2024-08-31_cmap.png"
+    },
+    {
+      "date": "2024-09-14",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0218,
+      "ndci_max": 0.6454,
+      "bloom_pct": 0.02,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2024-09-14_cmap.png"
+    },
+    {
+      "date": "2024-10-12",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.13,
+      "ndci_max": 0.9951,
+      "bloom_pct": 0.05,
+      "severe_pct": 0.0,
+      "image": "chesapeake_bay_2024-10-12_cmap.png"
+    },
+    {
+      "date": "2024-10-26",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1608,
+      "ndci_max": 0.9904,
+      "bloom_pct": 0.04,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2024-10-26_cmap.png"
+    },
+    {
+      "date": "2024-11-02",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1434,
+      "ndci_max": 0.9259,
+      "bloom_pct": 2.94,
+      "severe_pct": 0.25,
+      "image": "chesapeake_bay_2024-11-02_cmap.png"
+    },
+    {
+      "date": "2024-11-09",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1888,
+      "ndci_max": 0.9904,
+      "bloom_pct": 3.37,
+      "severe_pct": 0.49,
+      "image": "chesapeake_bay_2024-11-09_cmap.png"
+    },
+    {
+      "date": "2024-11-30",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.1489,
+      "ndci_max": 0.6399,
+      "bloom_pct": 0.17,
+      "severe_pct": 0.01,
+      "image": "chesapeake_bay_2024-11-30_cmap.png"
+    }
+  ],
+  "curonian": [
+    {
+      "date": "2022-03-12",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.0028,
+      "ndci_max": 0.3981,
+      "bloom_pct": 3.49,
+      "severe_pct": 0.03,
+      "image": "curonian_2022-03-12_cmap.png"
+    },
+    {
+      "date": "2022-03-26",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0972,
+      "ndci_max": 0.6172,
+      "bloom_pct": 2.11,
+      "severe_pct": 0.1,
+      "image": "curonian_2022-03-26_cmap.png"
+    },
+    {
+      "date": "2022-04-02",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0832,
+      "ndci_max": 0.5769,
+      "bloom_pct": 0.76,
+      "severe_pct": 0.09,
+      "image": "curonian_2022-04-02_cmap.png"
+    },
+    {
+      "date": "2022-04-23",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0368,
+      "ndci_max": 0.709,
+      "bloom_pct": 16.69,
+      "severe_pct": 0.84,
+      "image": "curonian_2022-04-23_cmap.png"
+    },
+    {
+      "date": "2022-05-14",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0283,
+      "ndci_max": 1.0,
+      "bloom_pct": 24.52,
+      "severe_pct": 3.79,
+      "image": "curonian_2022-05-14_cmap.png"
+    },
+    {
+      "date": "2022-06-25",
+      "severity": "LOW",
+      "ndci_mean": 0.0291,
+      "ndci_max": 0.6683,
+      "bloom_pct": 6.01,
+      "severe_pct": 0.27,
+      "image": "curonian_2022-06-25_cmap.png"
+    },
+    {
+      "date": "2022-07-23",
+      "severity": "HIGH",
+      "ndci_mean": 0.1587,
+      "ndci_max": 0.5565,
+      "bloom_pct": 82.09,
+      "severe_pct": 3.46,
+      "image": "curonian_2022-07-23_cmap.png"
+    },
+    {
+      "date": "2022-07-30",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.0798,
+      "ndci_max": 0.5805,
+      "bloom_pct": 55.55,
+      "severe_pct": 7.19,
+      "image": "curonian_2022-07-30_cmap.png"
+    },
+    {
+      "date": "2022-10-08",
+      "severity": "HIGH",
+      "ndci_mean": 0.1428,
+      "ndci_max": 0.5763,
+      "bloom_pct": 76.27,
+      "severe_pct": 8.84,
+      "image": "curonian_2022-10-08_cmap.png"
+    },
+    {
+      "date": "2022-11-05",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.0036,
+      "ndci_max": 0.6764,
+      "bloom_pct": 12.63,
+      "severe_pct": 0.34,
+      "image": "curonian_2022-11-05_cmap.png"
+    },
+    {
+      "date": "2023-02-18",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.0177,
+      "ndci_max": 0.55,
+      "bloom_pct": 31.94,
+      "severe_pct": 0.11,
+      "image": "curonian_2023-02-18_cmap.png"
+    },
+    {
+      "date": "2023-03-04",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.0147,
+      "ndci_max": 0.5763,
+      "bloom_pct": 36.62,
+      "severe_pct": 0.16,
+      "image": "curonian_2023-03-04_cmap.png"
+    },
+    {
+      "date": "2023-04-08",
+      "severity": "HIGH",
+      "ndci_mean": 0.09,
+      "ndci_max": 0.7004,
+      "bloom_pct": 68.29,
+      "severe_pct": 5.33,
+      "image": "curonian_2023-04-08_cmap.png"
+    },
+    {
+      "date": "2023-05-06",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0573,
+      "ndci_max": 0.5014,
+      "bloom_pct": 21.61,
+      "severe_pct": 0.12,
+      "image": "curonian_2023-05-06_cmap.png"
+    },
+    {
+      "date": "2023-05-13",
+      "severity": "HIGH",
+      "ndci_mean": 0.0768,
+      "ndci_max": 0.7117,
+      "bloom_pct": 51.4,
+      "severe_pct": 0.3,
+      "image": "curonian_2023-05-13_cmap.png"
+    },
+    {
+      "date": "2023-06-10",
+      "severity": "LOW",
+      "ndci_mean": 0.0288,
+      "ndci_max": 0.572,
+      "bloom_pct": 3.39,
+      "severe_pct": 0.11,
+      "image": "curonian_2023-06-10_cmap.png"
+    },
+    {
+      "date": "2023-07-15",
+      "severity": "HIGH",
+      "ndci_mean": 0.0696,
+      "ndci_max": 0.5976,
+      "bloom_pct": 30.05,
+      "severe_pct": 0.38,
+      "image": "curonian_2023-07-15_cmap.png"
+    },
+    {
+      "date": "2023-09-16",
+      "severity": "HIGH",
+      "ndci_mean": 0.0915,
+      "ndci_max": 0.7008,
+      "bloom_pct": 65.88,
+      "severe_pct": 0.78,
+      "image": "curonian_2023-09-16_cmap.png"
+    }
+  ],
+  "lake_erie": [
+    {
+      "date": "2022-04-16",
+      "severity": "HIGH",
+      "ndci_mean": 0.1822,
+      "ndci_max": 0.5472,
+      "bloom_pct": 92.72,
+      "severe_pct": 1.84,
+      "image": "lake_erie_2022-04-16_cmap.png"
+    },
+    {
+      "date": "2022-06-04",
+      "severity": "LOW",
+      "ndci_mean": 0.0385,
+      "ndci_max": 0.5163,
+      "bloom_pct": 4.73,
+      "severe_pct": 0.22,
+      "image": "lake_erie_2022-06-04_cmap.png"
+    },
+    {
+      "date": "2022-06-18",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0142,
+      "ndci_max": 0.2613,
+      "bloom_pct": 0.47,
+      "severe_pct": 0.01,
+      "image": "lake_erie_2022-06-18_cmap.png"
+    },
+    {
+      "date": "2022-06-25",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0733,
+      "ndci_max": 0.8688,
+      "bloom_pct": 22.03,
+      "severe_pct": 3.29,
+      "image": "lake_erie_2022-06-25_cmap.png"
+    },
+    {
+      "date": "2022-07-23",
+      "severity": "LOW",
+      "ndci_mean": 0.0666,
+      "ndci_max": 0.4604,
+      "bloom_pct": 7.35,
+      "severe_pct": 0.11,
+      "image": "lake_erie_2022-07-23_cmap.png"
+    },
+    {
+      "date": "2022-08-13",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.2432,
+      "ndci_max": 0.6427,
+      "bloom_pct": 93.63,
+      "severe_pct": 51.31,
+      "image": "lake_erie_2022-08-13_cmap.png"
+    },
+    {
+      "date": "2022-08-20",
+      "severity": "HIGH",
+      "ndci_mean": 0.1629,
+      "ndci_max": 0.6897,
+      "bloom_pct": 94.75,
+      "severe_pct": 2.5,
+      "image": "lake_erie_2022-08-20_cmap.png"
+    },
+    {
+      "date": "2022-09-03",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.142,
+      "ndci_max": 0.6785,
+      "bloom_pct": 52.44,
+      "severe_pct": 15.32,
+      "image": "lake_erie_2022-09-03_cmap.png"
+    },
+    {
+      "date": "2022-10-08",
+      "severity": "HIGH",
+      "ndci_mean": 0.1061,
+      "ndci_max": 0.6747,
+      "bloom_pct": 54.57,
+      "severe_pct": 2.43,
+      "image": "lake_erie_2022-10-08_cmap.png"
+    },
+    {
+      "date": "2022-10-15",
+      "severity": "LOW",
+      "ndci_mean": 0.0564,
+      "ndci_max": 0.367,
+      "bloom_pct": 6.54,
+      "severe_pct": 0.1,
+      "image": "lake_erie_2022-10-15_cmap.png"
+    },
+    {
+      "date": "2022-11-05",
+      "severity": "HIGH",
+      "ndci_mean": 0.1817,
+      "ndci_max": 0.7626,
+      "bloom_pct": 88.93,
+      "severe_pct": 7.63,
+      "image": "lake_erie_2022-11-05_cmap.png"
+    },
+    {
+      "date": "2022-11-12",
+      "severity": "HIGH",
+      "ndci_mean": 0.1657,
+      "ndci_max": 0.7375,
+      "bloom_pct": 79.45,
+      "severe_pct": 4.83,
+      "image": "lake_erie_2022-11-12_cmap.png"
+    },
+    {
+      "date": "2022-11-26",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0681,
+      "ndci_max": 0.8654,
+      "bloom_pct": 23.15,
+      "severe_pct": 4.67,
+      "image": "lake_erie_2022-11-26_cmap.png"
+    },
+    {
+      "date": "2023-03-18",
+      "severity": "LOW",
+      "ndci_mean": -0.0253,
+      "ndci_max": 0.7057,
+      "bloom_pct": 2.4,
+      "severe_pct": 0.61,
+      "image": "lake_erie_2023-03-18_cmap.png"
+    },
+    {
+      "date": "2023-04-01",
+      "severity": "LOW",
+      "ndci_mean": 0.0115,
+      "ndci_max": 0.9771,
+      "bloom_pct": 3.12,
+      "severe_pct": 1.39,
+      "image": "lake_erie_2023-04-01_cmap.png"
+    },
+    {
+      "date": "2023-04-08",
+      "severity": "LOW",
+      "ndci_mean": 0.0065,
+      "ndci_max": 0.9979,
+      "bloom_pct": 1.88,
+      "severe_pct": 0.34,
+      "image": "lake_erie_2023-04-08_cmap.png"
+    },
+    {
+      "date": "2023-05-27",
+      "severity": "HIGH",
+      "ndci_mean": 0.1055,
+      "ndci_max": 0.5621,
+      "bloom_pct": 62.86,
+      "severe_pct": 1.03,
+      "image": "lake_erie_2023-05-27_cmap.png"
+    },
+    {
+      "date": "2023-06-03",
+      "severity": "HIGH",
+      "ndci_mean": 0.1445,
+      "ndci_max": 0.5404,
+      "bloom_pct": 89.26,
+      "severe_pct": 1.26,
+      "image": "lake_erie_2023-06-03_cmap.png"
+    },
+    {
+      "date": "2023-06-10",
+      "severity": "HIGH",
+      "ndci_mean": 0.0719,
+      "ndci_max": 0.3182,
+      "bloom_pct": 32.83,
+      "severe_pct": 0.03,
+      "image": "lake_erie_2023-06-10_cmap.png"
+    },
+    {
+      "date": "2023-09-02",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1742,
+      "ndci_max": 0.783,
+      "bloom_pct": 74.92,
+      "severe_pct": 29.96,
+      "image": "lake_erie_2023-09-02_cmap.png"
+    },
+    {
+      "date": "2023-10-07",
+      "severity": "HIGH",
+      "ndci_mean": 0.1039,
+      "ndci_max": 0.6842,
+      "bloom_pct": 61.65,
+      "severe_pct": 1.58,
+      "image": "lake_erie_2023-10-07_cmap.png"
+    },
+    {
+      "date": "2023-10-14",
+      "severity": "HIGH",
+      "ndci_mean": 0.0626,
+      "ndci_max": 0.7344,
+      "bloom_pct": 43.43,
+      "severe_pct": 1.74,
+      "image": "lake_erie_2023-10-14_cmap.png"
+    },
+    {
+      "date": "2023-11-18",
+      "severity": "HIGH",
+      "ndci_mean": 0.1068,
+      "ndci_max": 0.7444,
+      "bloom_pct": 55.76,
+      "severe_pct": 3.65,
+      "image": "lake_erie_2023-11-18_cmap.png"
+    },
+    {
+      "date": "2023-11-25",
+      "severity": "HIGH",
+      "ndci_mean": 0.1225,
+      "ndci_max": 0.6188,
+      "bloom_pct": 67.4,
+      "severe_pct": 1.66,
+      "image": "lake_erie_2023-11-25_cmap.png"
+    },
+    {
+      "date": "2023-12-16",
+      "severity": "HIGH",
+      "ndci_mean": 0.0847,
+      "ndci_max": 0.9636,
+      "bloom_pct": 45.8,
+      "severe_pct": 4.01,
+      "image": "lake_erie_2023-12-16_cmap.png"
+    },
+    {
+      "date": "2024-02-24",
+      "severity": "HIGH",
+      "ndci_mean": 0.1198,
+      "ndci_max": 0.7197,
+      "bloom_pct": 66.21,
+      "severe_pct": 2.64,
+      "image": "lake_erie_2024-02-24_cmap.png"
+    },
+    {
+      "date": "2024-03-30",
+      "severity": "LOW",
+      "ndci_mean": -0.0094,
+      "ndci_max": 0.7234,
+      "bloom_pct": 2.61,
+      "severe_pct": 0.7,
+      "image": "lake_erie_2024-03-30_cmap.png"
+    },
+    {
+      "date": "2024-05-11",
+      "severity": "LOW",
+      "ndci_mean": 0.008,
+      "ndci_max": 0.5556,
+      "bloom_pct": 1.43,
+      "severe_pct": 0.25,
+      "image": "lake_erie_2024-05-11_cmap.png"
+    },
+    {
+      "date": "2024-05-25",
+      "severity": "HIGH",
+      "ndci_mean": 0.0728,
+      "ndci_max": 0.6232,
+      "bloom_pct": 40.67,
+      "severe_pct": 0.54,
+      "image": "lake_erie_2024-05-25_cmap.png"
+    },
+    {
+      "date": "2024-06-01",
+      "severity": "HIGH",
+      "ndci_mean": 0.0797,
+      "ndci_max": 0.7463,
+      "bloom_pct": 29.55,
+      "severe_pct": 1.12,
+      "image": "lake_erie_2024-06-01_cmap.png"
+    },
+    {
+      "date": "2024-08-10",
+      "severity": "HIGH",
+      "ndci_mean": 0.0991,
+      "ndci_max": 0.652,
+      "bloom_pct": 42.07,
+      "severe_pct": 1.39,
+      "image": "lake_erie_2024-08-10_cmap.png"
+    },
+    {
+      "date": "2024-09-21",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1836,
+      "ndci_max": 0.6107,
+      "bloom_pct": 86.4,
+      "severe_pct": 21.44,
+      "image": "lake_erie_2024-09-21_cmap.png"
+    },
+    {
+      "date": "2024-10-12",
+      "severity": "HIGH",
+      "ndci_mean": 0.1112,
+      "ndci_max": 0.6956,
+      "bloom_pct": 51.77,
+      "severe_pct": 4.78,
+      "image": "lake_erie_2024-10-12_cmap.png"
+    },
+    {
+      "date": "2024-10-19",
+      "severity": "HIGH",
+      "ndci_mean": 0.0876,
+      "ndci_max": 0.6123,
+      "bloom_pct": 45.51,
+      "severe_pct": 1.62,
+      "image": "lake_erie_2024-10-19_cmap.png"
+    },
+    {
+      "date": "2024-11-09",
+      "severity": "HIGH",
+      "ndci_mean": 0.1572,
+      "ndci_max": 0.9999,
+      "bloom_pct": 68.14,
+      "severe_pct": 10.11,
+      "image": "lake_erie_2024-11-09_cmap.png"
+    }
+  ],
+  "lake_taihu": [
+    {
+      "date": "2022-01-01",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0086,
+      "ndci_max": 0.0746,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-01-01_cmap.png"
+    },
+    {
+      "date": "2022-01-08",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0178,
+      "ndci_max": 0.1341,
+      "bloom_pct": 0.01,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-01-08_cmap.png"
+    },
+    {
+      "date": "2022-03-05",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0252,
+      "ndci_max": 0.1815,
+      "bloom_pct": 0.03,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-03-05_cmap.png"
+    },
+    {
+      "date": "2022-03-12",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0029,
+      "ndci_max": 0.2439,
+      "bloom_pct": 0.01,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-03-12_cmap.png"
+    },
+    {
+      "date": "2022-03-26",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0016,
+      "ndci_max": 0.1359,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-03-26_cmap.png"
+    },
+    {
+      "date": "2022-04-02",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0123,
+      "ndci_max": 0.0927,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-04-02_cmap.png"
+    },
+    {
+      "date": "2022-04-09",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0054,
+      "ndci_max": 0.3758,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-04-09_cmap.png"
+    },
+    {
+      "date": "2022-05-07",
+      "severity": "LOW",
+      "ndci_mean": 0.034,
+      "ndci_max": 0.2715,
+      "bloom_pct": 3.22,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-05-07_cmap.png"
+    },
+    {
+      "date": "2022-06-04",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.057,
+      "ndci_max": 0.2496,
+      "bloom_pct": 14.82,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-06-04_cmap.png"
+    },
+    {
+      "date": "2022-07-30",
+      "severity": "HIGH",
+      "ndci_mean": 0.1705,
+      "ndci_max": 0.4114,
+      "bloom_pct": 87.95,
+      "severe_pct": 6.16,
+      "image": "lake_taihu_2022-07-30_cmap.png"
+    },
+    {
+      "date": "2022-08-13",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.2702,
+      "ndci_max": 0.4981,
+      "bloom_pct": 96.78,
+      "severe_pct": 68.31,
+      "image": "lake_taihu_2022-08-13_cmap.png"
+    },
+    {
+      "date": "2022-10-22",
+      "severity": "LOW",
+      "ndci_mean": 0.0066,
+      "ndci_max": 0.2445,
+      "bloom_pct": 1.35,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-10-22_cmap.png"
+    },
+    {
+      "date": "2022-12-17",
+      "severity": "LOW",
+      "ndci_mean": 0.004,
+      "ndci_max": 0.2231,
+      "bloom_pct": 5.42,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-12-17_cmap.png"
+    },
+    {
+      "date": "2022-12-24",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0351,
+      "ndci_max": 0.0929,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2022-12-24_cmap.png"
+    },
+    {
+      "date": "2023-01-07",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0686,
+      "ndci_max": 0.1402,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-01-07_cmap.png"
+    },
+    {
+      "date": "2023-01-21",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0267,
+      "ndci_max": 0.0941,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-01-21_cmap.png"
+    },
+    {
+      "date": "2023-03-11",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0327,
+      "ndci_max": 0.1089,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-03-11_cmap.png"
+    },
+    {
+      "date": "2023-03-18",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0092,
+      "ndci_max": 0.095,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-03-18_cmap.png"
+    },
+    {
+      "date": "2023-04-15",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0356,
+      "ndci_max": 0.1273,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-04-15_cmap.png"
+    },
+    {
+      "date": "2023-05-27",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0075,
+      "ndci_max": 0.2493,
+      "bloom_pct": 0.46,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-05-27_cmap.png"
+    },
+    {
+      "date": "2023-08-12",
+      "severity": "LOW",
+      "ndci_mean": 0.0299,
+      "ndci_max": 0.2869,
+      "bloom_pct": 4.26,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-08-12_cmap.png"
+    },
+    {
+      "date": "2023-08-19",
+      "severity": "LOW",
+      "ndci_mean": 0.0289,
+      "ndci_max": 0.371,
+      "bloom_pct": 2.44,
+      "severe_pct": 0.17,
+      "image": "lake_taihu_2023-08-19_cmap.png"
+    },
+    {
+      "date": "2023-08-26",
+      "severity": "LOW",
+      "ndci_mean": 0.0289,
+      "ndci_max": 0.371,
+      "bloom_pct": 2.44,
+      "severe_pct": 0.17,
+      "image": "lake_taihu_2023-08-26_cmap.png"
+    },
+    {
+      "date": "2023-11-04",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0384,
+      "ndci_max": 0.3105,
+      "bloom_pct": 10.98,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-11-04_cmap.png"
+    },
+    {
+      "date": "2023-11-18",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0013,
+      "ndci_max": 0.2013,
+      "bloom_pct": 0.22,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-11-18_cmap.png"
+    },
+    {
+      "date": "2023-11-25",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0009,
+      "ndci_max": 0.1359,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-11-25_cmap.png"
+    },
+    {
+      "date": "2023-12-02",
+      "severity": "LOW",
+      "ndci_mean": 0.0098,
+      "ndci_max": 0.2533,
+      "bloom_pct": 1.46,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2023-12-02_cmap.png"
+    },
+    {
+      "date": "2024-01-27",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0023,
+      "ndci_max": 0.1223,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-01-27_cmap.png"
+    },
+    {
+      "date": "2024-02-17",
+      "severity": "CRITICAL",
+      "ndci_mean": -0.0774,
+      "ndci_max": -0.0182,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-02-17_cmap.png"
+    },
+    {
+      "date": "2024-03-09",
+      "severity": "CLEAR",
+      "ndci_mean": -0.0449,
+      "ndci_max": 0.066,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-03-09_cmap.png"
+    },
+    {
+      "date": "2024-05-18",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0118,
+      "ndci_max": 0.1294,
+      "bloom_pct": 0.02,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-05-18_cmap.png"
+    },
+    {
+      "date": "2024-08-03",
+      "severity": "CLEAR",
+      "ndci_mean": 0.023,
+      "ndci_max": 0.2249,
+      "bloom_pct": 0.63,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-08-03_cmap.png"
+    },
+    {
+      "date": "2024-08-10",
+      "severity": "LOW",
+      "ndci_mean": 0.0543,
+      "ndci_max": 0.2853,
+      "bloom_pct": 3.3,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-08-10_cmap.png"
+    },
+    {
+      "date": "2024-08-31",
+      "severity": "LOW",
+      "ndci_mean": 0.0587,
+      "ndci_max": 0.3966,
+      "bloom_pct": 7.76,
+      "severe_pct": 0.03,
+      "image": "lake_taihu_2024-08-31_cmap.png"
+    },
+    {
+      "date": "2024-10-26",
+      "severity": "LOW",
+      "ndci_mean": 0.0097,
+      "ndci_max": 0.2272,
+      "bloom_pct": 3.71,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-10-26_cmap.png"
+    },
+    {
+      "date": "2024-11-30",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0392,
+      "ndci_max": 0.093,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-11-30_cmap.png"
+    },
+    {
+      "date": "2024-12-07",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0392,
+      "ndci_max": 0.093,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-12-07_cmap.png"
+    },
+    {
+      "date": "2024-12-21",
+      "severity": "LOW",
+      "ndci_mean": 0.0201,
+      "ndci_max": 0.1884,
+      "bloom_pct": 1.03,
+      "severe_pct": 0.0,
+      "image": "lake_taihu_2024-12-21_cmap.png"
+    }
+  ],
+  "murray_darling": [
+    {
+      "date": "2022-01-01",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0613,
+      "ndci_max": 0.9818,
+      "bloom_pct": 8.26,
+      "severe_pct": 2.11,
+      "image": "murray_darling_2022-01-01_cmap.png"
+    },
+    {
+      "date": "2022-01-08",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0609,
+      "ndci_max": 0.8532,
+      "bloom_pct": 10.19,
+      "severe_pct": 1.07,
+      "image": "murray_darling_2022-01-08_cmap.png"
+    },
+    {
+      "date": "2022-01-15",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0617,
+      "ndci_max": 0.3964,
+      "bloom_pct": 9.61,
+      "severe_pct": 1.86,
+      "image": "murray_darling_2022-01-15_cmap.png"
+    },
+    {
+      "date": "2022-01-29",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0317,
+      "ndci_max": 0.1706,
+      "bloom_pct": 0.21,
+      "severe_pct": 0.0,
+      "image": "murray_darling_2022-01-29_cmap.png"
+    },
+    {
+      "date": "2022-02-05",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0269,
+      "ndci_max": 0.1668,
+      "bloom_pct": 0.03,
+      "severe_pct": 0.0,
+      "image": "murray_darling_2022-02-05_cmap.png"
+    },
+    {
+      "date": "2022-02-12",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0231,
+      "ndci_max": 0.1727,
+      "bloom_pct": 0.13,
+      "severe_pct": 0.0,
+      "image": "murray_darling_2022-02-12_cmap.png"
+    },
+    {
+      "date": "2022-02-26",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0346,
+      "ndci_max": 0.1439,
+      "bloom_pct": 0.11,
+      "severe_pct": 0.0,
+      "image": "murray_darling_2022-02-26_cmap.png"
+    },
+    {
+      "date": "2022-03-12",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0481,
+      "ndci_max": 0.6238,
+      "bloom_pct": 8.36,
+      "severe_pct": 3.0,
+      "image": "murray_darling_2022-03-12_cmap.png"
+    },
+    {
+      "date": "2022-03-26",
+      "severity": "LOW",
+      "ndci_mean": 0.033,
+      "ndci_max": 0.4497,
+      "bloom_pct": 5.09,
+      "severe_pct": 0.36,
+      "image": "murray_darling_2022-03-26_cmap.png"
+    },
+    {
+      "date": "2022-04-02",
+      "severity": "LOW",
+      "ndci_mean": 0.019,
+      "ndci_max": 0.6891,
+      "bloom_pct": 7.04,
+      "severe_pct": 1.39,
+      "image": "murray_darling_2022-04-02_cmap.png"
+    },
+    {
+      "date": "2022-04-09",
+      "severity": "LOW",
+      "ndci_mean": 0.0311,
+      "ndci_max": 0.422,
+      "bloom_pct": 5.69,
+      "severe_pct": 0.22,
+      "image": "murray_darling_2022-04-09_cmap.png"
+    },
+    {
+      "date": "2022-04-16",
+      "severity": "LOW",
+      "ndci_mean": 0.013,
+      "ndci_max": 0.5083,
+      "bloom_pct": 5.31,
+      "severe_pct": 0.63,
+      "image": "murray_darling_2022-04-16_cmap.png"
+    },
+    {
+      "date": "2022-05-07",
+      "severity": "HIGH",
+      "ndci_mean": 0.0938,
+      "ndci_max": 0.5283,
+      "bloom_pct": 41.44,
+      "severe_pct": 2.67,
+      "image": "murray_darling_2022-05-07_cmap.png"
+    },
+    {
+      "date": "2022-05-21",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0704,
+      "ndci_max": 0.6646,
+      "bloom_pct": 24.53,
+      "severe_pct": 2.87,
+      "image": "murray_darling_2022-05-21_cmap.png"
+    },
+    {
+      "date": "2022-05-28",
+      "severity": "HIGH",
+      "ndci_mean": 0.0805,
+      "ndci_max": 0.8667,
+      "bloom_pct": 33.19,
+      "severe_pct": 4.5,
+      "image": "murray_darling_2022-05-28_cmap.png"
+    },
+    {
+      "date": "2022-06-11",
+      "severity": "HIGH",
+      "ndci_mean": 0.0857,
+      "ndci_max": 0.7909,
+      "bloom_pct": 34.0,
+      "severe_pct": 4.27,
+      "image": "murray_darling_2022-06-11_cmap.png"
+    },
+    {
+      "date": "2022-06-25",
+      "severity": "HIGH",
+      "ndci_mean": 0.0787,
+      "ndci_max": 0.7022,
+      "bloom_pct": 28.46,
+      "severe_pct": 3.0,
+      "image": "murray_darling_2022-06-25_cmap.png"
+    },
+    {
+      "date": "2022-07-02",
+      "severity": "HIGH",
+      "ndci_mean": 0.0692,
+      "ndci_max": 0.6624,
+      "bloom_pct": 28.18,
+      "severe_pct": 2.5,
+      "image": "murray_darling_2022-07-02_cmap.png"
+    },
+    {
+      "date": "2022-07-09",
+      "severity": "HIGH",
+      "ndci_mean": 0.0813,
+      "ndci_max": 0.4635,
+      "bloom_pct": 39.25,
+      "severe_pct": 1.28,
+      "image": "murray_darling_2022-07-09_cmap.png"
+    },
+    {
+      "date": "2022-08-06",
+      "severity": "LOW",
+      "ndci_mean": 0.0312,
+      "ndci_max": 0.4239,
+      "bloom_pct": 3.58,
+      "severe_pct": 0.18,
+      "image": "murray_darling_2022-08-06_cmap.png"
+    },
+    {
+      "date": "2022-08-13",
+      "severity": "LOW",
+      "ndci_mean": 0.0313,
+      "ndci_max": 0.4873,
+      "bloom_pct": 4.72,
+      "severe_pct": 0.38,
+      "image": "murray_darling_2022-08-13_cmap.png"
+    },
+    {
+      "date": "2022-08-20",
+      "severity": "LOW",
+      "ndci_mean": 0.0436,
+      "ndci_max": 0.7747,
+      "bloom_pct": 7.27,
+      "severe_pct": 0.48,
+      "image": "murray_darling_2022-08-20_cmap.png"
+    },
+    {
+      "date": "2022-08-27",
+      "severity": "LOW",
+      "ndci_mean": 0.0371,
+      "ndci_max": 0.8736,
+      "bloom_pct": 5.48,
+      "severe_pct": 0.45,
+      "image": "murray_darling_2022-08-27_cmap.png"
+    },
+    {
+      "date": "2022-09-03",
+      "severity": "LOW",
+      "ndci_mean": 0.0399,
+      "ndci_max": 0.5205,
+      "bloom_pct": 4.18,
+      "severe_pct": 0.13,
+      "image": "murray_darling_2022-09-03_cmap.png"
+    },
+    {
+      "date": "2022-09-17",
+      "severity": "LOW",
+      "ndci_mean": 0.0309,
+      "ndci_max": 0.5789,
+      "bloom_pct": 1.82,
+      "severe_pct": 0.03,
+      "image": "murray_darling_2022-09-17_cmap.png"
+    },
+    {
+      "date": "2022-10-15",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0349,
+      "ndci_max": 0.5977,
+      "bloom_pct": 0.91,
+      "severe_pct": 0.02,
+      "image": "murray_darling_2022-10-15_cmap.png"
+    },
+    {
+      "date": "2022-12-24",
+      "severity": "HIGH",
+      "ndci_mean": 0.1221,
+      "ndci_max": 0.5946,
+      "bloom_pct": 70.42,
+      "severe_pct": 0.43,
+      "image": "murray_darling_2022-12-24_cmap.png"
+    },
+    {
+      "date": "2023-01-07",
+      "severity": "HIGH",
+      "ndci_mean": 0.1696,
+      "ndci_max": 0.7504,
+      "bloom_pct": 95.31,
+      "severe_pct": 8.02,
+      "image": "murray_darling_2023-01-07_cmap.png"
+    },
+    {
+      "date": "2023-01-14",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1981,
+      "ndci_max": 0.5366,
+      "bloom_pct": 98.74,
+      "severe_pct": 22.52,
+      "image": "murray_darling_2023-01-14_cmap.png"
+    },
+    {
+      "date": "2023-02-11",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.2083,
+      "ndci_max": 0.5437,
+      "bloom_pct": 98.61,
+      "severe_pct": 21.47,
+      "image": "murray_darling_2023-02-11_cmap.png"
+    },
+    {
+      "date": "2023-03-04",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1743,
+      "ndci_max": 0.5277,
+      "bloom_pct": 73.33,
+      "severe_pct": 16.41,
+      "image": "murray_darling_2023-03-04_cmap.png"
+    },
+    {
+      "date": "2023-05-20",
+      "severity": "HIGH",
+      "ndci_mean": 0.1206,
+      "ndci_max": 0.5901,
+      "bloom_pct": 40.85,
+      "severe_pct": 14.55,
+      "image": "murray_darling_2023-05-20_cmap.png"
+    },
+    {
+      "date": "2023-06-17",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1928,
+      "ndci_max": 0.8462,
+      "bloom_pct": 87.56,
+      "severe_pct": 25.48,
+      "image": "murray_darling_2023-06-17_cmap.png"
+    },
+    {
+      "date": "2023-06-24",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1685,
+      "ndci_max": 0.7849,
+      "bloom_pct": 74.93,
+      "severe_pct": 19.74,
+      "image": "murray_darling_2023-06-24_cmap.png"
+    },
+    {
+      "date": "2023-07-08",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1401,
+      "ndci_max": 0.6528,
+      "bloom_pct": 43.03,
+      "severe_pct": 16.67,
+      "image": "murray_darling_2023-07-08_cmap.png"
+    },
+    {
+      "date": "2023-07-15",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1447,
+      "ndci_max": 0.7575,
+      "bloom_pct": 46.6,
+      "severe_pct": 16.47,
+      "image": "murray_darling_2023-07-15_cmap.png"
+    },
+    {
+      "date": "2023-07-22",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1292,
+      "ndci_max": 0.7251,
+      "bloom_pct": 37.13,
+      "severe_pct": 15.8,
+      "image": "murray_darling_2023-07-22_cmap.png"
+    },
+    {
+      "date": "2023-08-19",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.1331,
+      "ndci_max": 0.7146,
+      "bloom_pct": 41.35,
+      "severe_pct": 19.82,
+      "image": "murray_darling_2023-08-19_cmap.png"
+    },
+    {
+      "date": "2023-09-16",
+      "severity": "HIGH",
+      "ndci_mean": 0.1402,
+      "ndci_max": 0.6148,
+      "bloom_pct": 82.39,
+      "severe_pct": 7.54,
+      "image": "murray_darling_2023-09-16_cmap.png"
+    },
+    {
+      "date": "2023-09-30",
+      "severity": "HIGH",
+      "ndci_mean": 0.0978,
+      "ndci_max": 0.5559,
+      "bloom_pct": 30.23,
+      "severe_pct": 1.79,
+      "image": "murray_darling_2023-09-30_cmap.png"
+    },
+    {
+      "date": "2023-10-14",
+      "severity": "HIGH",
+      "ndci_mean": 0.0799,
+      "ndci_max": 0.7083,
+      "bloom_pct": 29.74,
+      "severe_pct": 6.85,
+      "image": "murray_darling_2023-10-14_cmap.png"
+    },
+    {
+      "date": "2023-10-21",
+      "severity": "HIGH",
+      "ndci_mean": 0.0722,
+      "ndci_max": 0.5257,
+      "bloom_pct": 28.81,
+      "severe_pct": 10.26,
+      "image": "murray_darling_2023-10-21_cmap.png"
+    },
+    {
+      "date": "2023-11-11",
+      "severity": "HIGH",
+      "ndci_mean": 0.0856,
+      "ndci_max": 0.5286,
+      "bloom_pct": 26.22,
+      "severe_pct": 3.15,
+      "image": "murray_darling_2023-11-11_cmap.png"
+    },
+    {
+      "date": "2023-12-09",
+      "severity": "HIGH",
+      "ndci_mean": 0.0697,
+      "ndci_max": 0.6142,
+      "bloom_pct": 28.5,
+      "severe_pct": 7.75,
+      "image": "murray_darling_2023-12-09_cmap.png"
+    }
+  ],
+  "okeechobee": [
+    {
+      "date": "2022-01-01",
+      "severity": "HIGH",
+      "ndci_mean": 0.1237,
+      "ndci_max": 0.4,
+      "bloom_pct": 65.39,
+      "severe_pct": 0.49,
+      "image": "okeechobee_2022-01-01_cmap.png"
+    },
+    {
+      "date": "2022-01-15",
+      "severity": "LOW",
+      "ndci_mean": 0.0631,
+      "ndci_max": 0.1352,
+      "bloom_pct": 1.12,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-01-15_cmap.png"
+    },
+    {
+      "date": "2022-02-05",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0053,
+      "ndci_max": 0.0233,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-02-05_cmap.png"
+    },
+    {
+      "date": "2022-03-05",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0436,
+      "ndci_max": 0.2645,
+      "bloom_pct": 0.35,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-03-05_cmap.png"
+    },
+    {
+      "date": "2022-05-07",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0602,
+      "ndci_max": 0.3224,
+      "bloom_pct": 0.24,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-05-07_cmap.png"
+    },
+    {
+      "date": "2022-06-25",
+      "severity": "LOW",
+      "ndci_mean": 0.0634,
+      "ndci_max": 0.3207,
+      "bloom_pct": 1.53,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-06-25_cmap.png"
+    },
+    {
+      "date": "2022-08-06",
+      "severity": "HIGH",
+      "ndci_mean": 0.1145,
+      "ndci_max": 0.3928,
+      "bloom_pct": 76.3,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-08-06_cmap.png"
+    },
+    {
+      "date": "2022-08-27",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.054,
+      "ndci_max": 0.568,
+      "bloom_pct": 9.53,
+      "severe_pct": 0.15,
+      "image": "okeechobee_2022-08-27_cmap.png"
+    },
+    {
+      "date": "2022-10-01",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0477,
+      "ndci_max": 0.1507,
+      "bloom_pct": 16.67,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-10-01_cmap.png"
+    },
+    {
+      "date": "2022-10-08",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0568,
+      "ndci_max": 0.1746,
+      "bloom_pct": 0.2,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-10-08_cmap.png"
+    },
+    {
+      "date": "2022-10-29",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0785,
+      "ndci_max": 0.2015,
+      "bloom_pct": 13.92,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-10-29_cmap.png"
+    },
+    {
+      "date": "2022-11-05",
+      "severity": "CLEAR",
+      "ndci_mean": 0.052,
+      "ndci_max": 0.0775,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-11-05_cmap.png"
+    },
+    {
+      "date": "2022-11-12",
+      "severity": "HIGH",
+      "ndci_mean": 0.0831,
+      "ndci_max": 0.2575,
+      "bloom_pct": 34.71,
+      "severe_pct": 0.69,
+      "image": "okeechobee_2022-11-12_cmap.png"
+    },
+    {
+      "date": "2022-12-10",
+      "severity": "LOW",
+      "ndci_mean": 0.0569,
+      "ndci_max": 0.161,
+      "bloom_pct": 1.23,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2022-12-10_cmap.png"
+    },
+    {
+      "date": "2022-12-31",
+      "severity": "HIGH",
+      "ndci_mean": 0.0959,
+      "ndci_max": 0.9394,
+      "bloom_pct": 41.93,
+      "severe_pct": 3.12,
+      "image": "okeechobee_2022-12-31_cmap.png"
+    },
+    {
+      "date": "2023-02-04",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0463,
+      "ndci_max": 0.1376,
+      "bloom_pct": 0.28,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2023-02-04_cmap.png"
+    },
+    {
+      "date": "2023-03-04",
+      "severity": "LOW",
+      "ndci_mean": 0.0569,
+      "ndci_max": 0.5928,
+      "bloom_pct": 2.48,
+      "severe_pct": 0.06,
+      "image": "okeechobee_2023-03-04_cmap.png"
+    },
+    {
+      "date": "2023-05-13",
+      "severity": "MEDIUM",
+      "ndci_mean": 0.0851,
+      "ndci_max": 0.2608,
+      "bloom_pct": 18.87,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2023-05-13_cmap.png"
+    },
+    {
+      "date": "2023-09-09",
+      "severity": "HIGH",
+      "ndci_mean": 0.1243,
+      "ndci_max": 0.3829,
+      "bloom_pct": 74.13,
+      "severe_pct": 0.24,
+      "image": "okeechobee_2023-09-09_cmap.png"
+    },
+    {
+      "date": "2023-09-16",
+      "severity": "HIGH",
+      "ndci_mean": 0.0841,
+      "ndci_max": 0.4415,
+      "bloom_pct": 30.4,
+      "severe_pct": 0.12,
+      "image": "okeechobee_2023-09-16_cmap.png"
+    },
+    {
+      "date": "2023-10-21",
+      "severity": "CLEAR",
+      "ndci_mean": 0.0458,
+      "ndci_max": 0.1209,
+      "bloom_pct": 0.03,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2023-10-21_cmap.png"
+    },
+    {
+      "date": "2023-11-04",
+      "severity": "LOW",
+      "ndci_mean": 0.0638,
+      "ndci_max": 0.1579,
+      "bloom_pct": 2.64,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2023-11-04_cmap.png"
+    },
+    {
+      "date": "2023-12-09",
+      "severity": "CRITICAL",
+      "ndci_mean": 0.0183,
+      "ndci_max": 0.0883,
+      "bloom_pct": 0.0,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2023-12-09_cmap.png"
+    },
+    {
+      "date": "2024-02-24",
+      "severity": "LOW",
+      "ndci_mean": 0.0655,
+      "ndci_max": 0.1416,
+      "bloom_pct": 3.87,
+      "severe_pct": 0.0,
+      "image": "okeechobee_2024-02-24_cmap.png"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+gradio>=4.40
+torch>=2.3
+transformers>=4.45
+accelerate>=0.33
+Pillow>=10.3
+numpy>=1.26
+opencv-python-headless>=4.9
+plotly>=5.22
+folium>=0.17
+geopy>=2.4
+requests>=2.32
+spaces
